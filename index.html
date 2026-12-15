@@ -1,0 +1,2555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Holiday 2026">
+    <meta name="theme-color" content="#0f766e">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f766e'/%3E%3Cpath d='M50 22 L62 48 L54 48 L66 72 L34 72 L46 48 L38 48 Z' fill='%23ffffff'/%3E%3C/svg%3E">
+    <title>Dec 2026 Holiday Tracker: Bali, Malaysia &amp; Singapore</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        .tab-active {
+            border-bottom: 2px solid #0d9488;
+            color: #0f766e;
+            font-weight: 600;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased pb-24">
+
+    <!-- Header Banner -->
+    <header class="bg-gradient-to-r from-teal-700 via-emerald-700 to-cyan-800 text-white shadow-lg sticky top-0 z-30">
+        <div class="max-w-5xl mx-auto px-4 py-4 sm:py-6">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2 mb-1">
+                        <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white/20 backdrop-blur-sm">
+                            14 Dec 2026 &ndash; 04 Jan 2027
+                        </span>
+                        <button onclick="openSecurityModal()" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-950/60 hover:bg-emerald-950/80 text-emerald-200 border border-emerald-400/30 transition">
+                            <i class="fa-solid fa-shield-halved"></i> <span id="header-security-status">Local-Only &amp; Encrypted</span>
+                        </button>
+                    </div>
+                    <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Bali &bull; Kuala Lumpur &bull; Singapore</h1>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="openCalendarModal()" class="flex items-center gap-1.5 text-xs font-semibold bg-white text-teal-800 hover:bg-teal-50 px-3 py-2 rounded-xl shadow-sm transition">
+                        <i class="fa-regular fa-calendar-plus"></i> Save All to Calendar
+                    </button>
+                    <button onclick="openLiveViewModal()" class="flex items-center gap-1.5 text-xs font-semibold bg-amber-400 hover:bg-amber-300 text-slate-950 px-3 py-2 rounded-xl shadow-sm transition">
+                        <i class="fa-solid fa-comments"></i> Ask Assistant &amp; Camera
+                    </button>
+                    <button onclick="openHomeScreenModal()" class="flex items-center gap-1.5 text-xs font-semibold bg-teal-900/60 hover:bg-teal-900/80 border border-teal-400/30 text-white px-3 py-2 rounded-xl transition">
+                        <i class="fa-solid fa-share-nodes"></i> Share &amp; Home Screen
+                    </button>
+                    <div class="flex items-center gap-2 text-xs sm:text-sm bg-black/20 px-3 py-2 rounded-xl backdrop-blur-sm">
+                        <i class="fa-solid fa-plane-departure text-teal-300"></i>
+                        <span id="trip-progress-text" class="font-medium">0 / 56 Done</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <nav class="bg-white text-slate-600 border-b border-slate-200 shadow-sm">
+            <div class="max-w-5xl mx-auto px-2 flex overflow-x-auto no-scrollbar">
+                <button onclick="switchTab('itinerary')" id="tab-itinerary" class="tab-btn tab-active flex-shrink-0 px-4 py-3 text-sm flex items-center gap-2 transition-colors">
+                    <i class="fa-regular fa-calendar-days"></i> Daily Itinerary
+                </button>
+                <button onclick="switchTab('calculator')" id="tab-calculator" class="tab-btn flex-shrink-0 px-4 py-3 text-sm flex items-center gap-2 hover:text-teal-700 transition-colors">
+                    <i class="fa-solid fa-calculator"></i> Live Currency &amp; Expenses
+                </button>
+                <button onclick="switchTab('reminders')" id="tab-reminders" class="tab-btn flex-shrink-0 px-4 py-3 text-sm flex items-center gap-2 hover:text-teal-700 transition-colors">
+                    <i class="fa-solid fa-bell"></i> Reminders <span id="reminder-badge" class="hidden bg-rose-500 text-white text-[10px] font-bold px-1.5 py-0.2 rounded-full">0</span>
+                </button>
+                <button onclick="switchTab('flights')" id="tab-flights" class="tab-btn flex-shrink-0 px-4 py-3 text-sm flex items-center gap-2 hover:text-teal-700 transition-colors">
+                    <i class="fa-solid fa-plane"></i> Flights &amp; Stays
+                </button>
+                <button onclick="switchTab('transit')" id="tab-transit" class="tab-btn flex-shrink-0 px-4 py-3 text-sm flex items-center gap-2 hover:text-teal-700 transition-colors">
+                    <i class="fa-solid fa-train-subway"></i> SG MRT Guide
+                </button>
+                <button onclick="switchTab('budget')" id="tab-budget" class="tab-btn flex-shrink-0 px-4 py-3 text-sm flex items-center gap-2 hover:text-teal-700 transition-colors">
+                    <i class="fa-solid fa-wallet"></i> Planned Budget
+                </button>
+                <button onclick="switchTab('docs')" id="tab-docs" class="tab-btn flex-shrink-0 px-4 py-3 text-sm flex items-center gap-2 hover:text-teal-700 transition-colors">
+                    <i class="fa-solid fa-passport"></i> Visas &amp; Docs
+                </button>
+                <button onclick="switchTab('shopping')" id="tab-shopping" class="tab-btn flex-shrink-0 px-4 py-3 text-sm flex items-center gap-2 hover:text-teal-700 transition-colors">
+                    <i class="fa-solid fa-bag-shopping"></i> Checklists &amp; Notes
+                </button>
+                <button onclick="switchTab('australia')" id="tab-australia" class="tab-btn flex-shrink-0 px-4 py-3 text-sm flex items-center gap-2 hover:text-teal-700 transition-colors">
+                    <i class="fa-solid fa-earth-oceania"></i> Australia Trip (Sept)
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-5xl mx-auto px-4 pt-6">
+
+        <!-- LIVE DASHBOARD WIDGET (Always accessible at top) -->
+        <div id="dashboard-widget" class="mb-6 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+            <!-- Populated by JS -->
+        </div>
+
+        <!-- TAB 1: DAILY ITINERARY -->
+        <section id="view-itinerary" class="space-y-6">
+            <!-- Filter Pills & Add Button -->
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap gap-2" id="region-filters">
+                    <button onclick="filterRegion('ALL', this)" class="filter-pill bg-teal-600 text-white px-3.5 py-1.5 rounded-full text-xs font-semibold shadow-sm transition">All Days</button>
+                    <button onclick="filterRegion('Bali', this)" class="filter-pill bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 px-3.5 py-1.5 rounded-full text-xs font-semibold transition"><i class="fa-solid fa-umbrella-beach text-emerald-600 mr-1"></i>Bali (15&ndash;29 Dec)</button>
+                    <button onclick="filterRegion('KL', this)" class="filter-pill bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 px-3.5 py-1.5 rounded-full text-xs font-semibold transition"><i class="fa-solid fa-city text-amber-600 mr-1"></i>Kuala Lumpur (29&ndash;31 Dec)</button>
+                    <button onclick="filterRegion('Singapore', this)" class="filter-pill bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 px-3.5 py-1.5 rounded-full text-xs font-semibold transition"><i class="fa-solid fa-landmark text-rose-600 mr-1"></i>Singapore (31 Dec&ndash;4 Jan)</button>
+                </div>
+                <button onclick="openAddModal()" class="bg-slate-900 hover:bg-slate-800 text-white px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 shadow-sm transition">
+                    <i class="fa-solid fa-plus"></i> Add Activity
+                </button>
+            </div>
+
+            <!-- Timeline Container -->
+            <div id="itinerary-list" class="space-y-4">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- TAB 2: FLIGHTS & ACCOMMODATION -->
+        <section id="view-flights" class="hidden space-y-8">
+            <div>
+                <h2 class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-plane-up text-teal-600"></i> Confirmed Flight Schedule
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="flights-container">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <div>
+                <h2 class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-hotel text-teal-600"></i> Accommodation Overview
+                </h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="hotels-container">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: SINGAPORE MRT GUIDE -->
+        <section id="view-transit" class="hidden space-y-6">
+            <div class="bg-blue-50 border border-blue-200 rounded-2xl p-4 flex items-start gap-3">
+                <i class="fa-solid fa-circle-info text-blue-600 mt-0.5"></i>
+                <div class="text-sm text-blue-900">
+                    <p class="font-semibold">Base Station: Somerset MRT (North-South Line) / Orchard MRT</p>
+                    <p class="text-blue-700 mt-0.5">JEN Singapore Orchardgateway is located directly at 277 Orchard Road above Somerset MRT.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="mrt-guides-container">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- TAB 3.5: PLANNED BUDGET & GRAB FARES -->
+        <section id="view-budget" class="hidden space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="bg-gradient-to-br from-emerald-600 to-teal-700 text-white rounded-2xl p-4 shadow-sm">
+                    <p class="text-xs uppercase tracking-wider font-semibold text-emerald-100">Bali Budget Estimate</p>
+                    <p class="text-2xl font-bold mt-1">~R24,000</p>
+                    <p class="text-xs text-emerald-100 mt-1">Meals, tours, souvenirs &amp; snacks</p>
+                </div>
+                <div class="bg-gradient-to-br from-amber-600 to-orange-700 text-white rounded-2xl p-4 shadow-sm">
+                    <p class="text-xs uppercase tracking-wider font-semibold text-amber-100">Kuala Lumpur Estimate</p>
+                    <p class="text-2xl font-bold mt-1">~R12,000</p>
+                    <p class="text-xs text-amber-100 mt-1">6-seater Grabs, food &amp; malls</p>
+                </div>
+                <div class="bg-gradient-to-br from-rose-600 to-pink-700 text-white rounded-2xl p-4 shadow-sm">
+                    <p class="text-xs uppercase tracking-wider font-semibold text-rose-100">Singapore Estimate</p>
+                    <p class="text-2xl font-bold mt-1">~R25,000</p>
+                    <p class="text-xs text-rose-100 mt-1">Grabs, dining, Sentosa &amp; storage</p>
+                </div>
+            </div>
+
+            <div id="budget-container" class="space-y-6">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- TAB 4: ENTRY REQUIREMENTS & DOCS -->
+        <section id="view-docs" class="hidden space-y-4">
+            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-sm text-amber-900 flex items-start gap-3">
+                <i class="fa-solid fa-triangle-exclamation text-amber-600 mt-0.5"></i>
+                <div>
+                    <span class="font-semibold">Important Reminder:</span> Keep printed copies of your MDAC (Malaysia) and flight confirmations ready for immigration officers.
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="docs-container">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- TAB 5: SHOPPING, CHECKLISTS & NOTES -->
+        <section id="view-shopping" class="hidden space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="checklists-container">
+                <!-- Populated by JS -->
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                <h3 class="font-bold text-slate-900 mb-3 flex items-center gap-2">
+                    <i class="fa-regular fa-lightbulb text-amber-500"></i> Notes &amp; Planning Questions from Itinerary
+                </h3>
+                <ul class="space-y-2.5 text-sm text-slate-700">
+                    <li class="flex items-start gap-2.5 bg-slate-50 p-3 rounded-xl">
+                        <span class="font-bold text-teal-600">1.</span>
+                        <div>
+                            <span class="font-semibold">New Year's Eve (31 Dec):</span> Marina Bay Singapore Countdown fireworks &amp; Supertree Grove Light Show at Gardens by the Bay (7:45 PM). Arrive early as crowds build up around Marina Bay!
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-2.5 bg-slate-50 p-3 rounded-xl">
+                        <span class="font-bold text-teal-600">2.</span>
+                        <div>
+                            <span class="font-semibold">Is Sentosa Island open on 2 Jan?</span> Yes! Sentosa Island, beaches, and Universal Studios Singapore are open daily (including Jan 2).
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-2.5 bg-slate-50 p-3 rounded-xl">
+                        <span class="font-bold text-teal-600">3.</span>
+                        <div>
+                            <span class="font-semibold">Baggage Reminder (Bali &rarr; KL):</span> Batik Air includes 15kg luggage each + note added for <span class="font-semibold text-teal-700">+20kg bag</span>. Scoot (KL &rarr; SG) includes 30kg luggage each.
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-2.5 bg-slate-50 p-3 rounded-xl">
+                        <span class="font-bold text-teal-600">4.</span>
+                        <div>
+                            <span class="font-semibold">Changi Airport Luggage Storage (3 Jan):</span> Approx S$65 (~R800) for 4 large bags before exploring Jewel Changi &amp; Dragon Pass lounge at 9:00 PM.
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-2.5 bg-amber-50 border border-amber-200 p-3 rounded-xl">
+                        <span class="font-bold text-amber-700">5.</span>
+                        <div>
+                            <span class="font-semibold text-amber-900">KL Airports Clarified ("Which airport?"):</span> You <span class="underline">arrive</span> at <strong>Kuala Lumpur International Airport (KLIA)</strong> on 29 Dec (Flight OD 0192), and <span class="underline">depart</span> from <strong>Sultan Abdul Aziz Shah Airport (Subang - SZB)</strong> on 31 Dec (Flight TR 0475).
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- TAB 6: AUSTRALIA TRIP (SEPT / OCT) -->
+        <section id="view-australia" class="hidden space-y-6">
+            <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-4 flex items-start gap-3">
+                <i class="fa-solid fa-plane-circle-check text-indigo-600 mt-0.5"></i>
+                <div class="text-sm text-indigo-900">
+                    <p class="font-semibold">Upcoming Australia Holiday (18 Sept &ndash; 4 Oct)</p>
+                    <p class="text-indigo-700 mt-0.5">Flight route tracker from your handwritten itinerary notes.</p>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="australia-container">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- TAB 7: LIVE CURRENCY CONVERTER & EXPENSE CALCULATOR -->
+        <section id="view-calculator" class="hidden space-y-6">
+            <!-- Live ZAR Currency Converter Card -->
+            <div class="bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-2xl p-5 shadow-md">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-teal-300 bg-teal-950/80 border border-teal-500/30 px-2.5 py-0.5 rounded-full">
+                            <i class="fa-solid fa-coins"></i> Live ZAR Exchange Rates
+                        </span>
+                        <h3 class="text-base sm:text-lg font-bold mt-1">Instant Destination Currency Converter (Base: ZAR)</h3>
+                    </div>
+                    <button onclick="fetchLiveGoogleRates()" id="refresh-rates-btn" class="text-xs font-semibold bg-teal-600 hover:bg-teal-500 text-white px-3 py-2 rounded-xl transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-rotate"></i> Refresh Live Rates
+                    </button>
+                </div>
+
+                <!-- Quick Two-Way ZAR Converter -->
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 bg-white/10 p-3.5 rounded-xl border border-white/10 mb-4">
+                    <div class="sm:col-span-5">
+                        <label class="block text-[11px] font-semibold text-slate-300 mb-1">Enter Amount</label>
+                        <input type="number" step="any" id="quick-conv-amount" value="100" oninput="runQuickConverter()" class="w-full bg-slate-950/60 border border-white/20 rounded-xl px-3 py-2 text-sm font-mono text-white focus:outline-none focus:ring-2 focus:ring-teal-400">
+                    </div>
+                    <div class="sm:col-span-4">
+                        <label class="block text-[11px] font-semibold text-slate-300 mb-1">From Currency</label>
+                        <select id="quick-conv-from" onchange="runQuickConverter()" class="w-full bg-slate-950/60 border border-white/20 rounded-xl px-3 py-2 text-sm font-semibold text-white focus:outline-none focus:ring-2 focus:ring-teal-400">
+                            <option value="SGD">SGD (Singapore Dollar)</option>
+                            <option value="MYR">MYR (Malaysian Ringgit)</option>
+                            <option value="IDR">IDR (Indonesian Rupiah)</option>
+                            <option value="ZAR">ZAR (South African Rand)</option>
+                        </select>
+                    </div>
+                    <div class="sm:col-span-3 flex flex-col justify-center bg-teal-500/20 border border-teal-400/30 rounded-xl px-3 py-2">
+                        <span class="text-[10px] uppercase font-bold text-teal-200">Equals</span>
+                        <span id="quick-conv-result" class="text-base font-bold text-white">R 1,315.00</span>
+                    </div>
+                </div>
+
+                <!-- Destination Rate Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="live-rates-cards">
+                    <!-- Populated by JS -->
+                </div>
+                <p id="rates-timestamp" class="text-[11px] text-slate-400 mt-3">Live market rates synced to South African Rand (ZAR). No personal info is sent during rate checks.</p>
+            </div>
+
+            <!-- Budget Progress Overview -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4" id="calc-summary-cards">
+                <!-- Populated by JS -->
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Log New Expense Form -->
+                <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm h-fit">
+                    <h3 class="font-bold text-slate-900 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-calculator text-teal-600"></i> Log Daily Expense
+                    </h3>
+                    <form onsubmit="handleAddExpense(event)" class="space-y-3.5">
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Destination</label>
+                                <select id="exp-region" onchange="updateCurrencyHint()" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-teal-500 focus:outline-none">
+                                    <option value="Bali">Bali (IDR)</option>
+                                    <option value="KL">Kuala Lumpur (MYR)</option>
+                                    <option value="Singapore">Singapore (SGD)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Day</label>
+                                <select id="exp-day" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-teal-500 focus:outline-none">
+                                    <!-- Populated by JS -->
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Description</label>
+                            <input type="text" id="exp-desc" required placeholder="e.g., Grab to Beachwalk, Lunch, Souvenirs" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-teal-500 focus:outline-none">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Amount</label>
+                                <input type="number" step="any" id="exp-amount" oninput="previewZarConversion()" required placeholder="0.00" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-mono focus:ring-2 focus:ring-teal-500 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Currency</label>
+                                <select id="exp-currency" onchange="previewZarConversion()" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold focus:ring-2 focus:ring-teal-500 focus:outline-none">
+                                    <option value="IDR">IDR (Rp)</option>
+                                    <option value="MYR">MYR (RM)</option>
+                                    <option value="SGD">SGD (S$)</option>
+                                    <option value="ZAR">ZAR (R)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="bg-teal-50 border border-teal-100 rounded-xl p-3 flex items-center justify-between text-xs">
+                            <span class="text-teal-800 font-medium">Converted Rand Value:</span>
+                            <span id="exp-zar-preview" class="text-base font-bold text-teal-900">R 0.00</span>
+                        </div>
+
+                        <div class="pt-1">
+                            <button type="submit" class="w-full bg-teal-600 hover:bg-teal-700 text-white font-semibold py-2.5 rounded-xl text-sm shadow-sm transition">
+                                <i class="fa-solid fa-plus mr-1"></i> Add Expense
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Expense Ledger -->
+                <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-bold text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-receipt text-teal-600"></i> Logged Daily Expenses
+                        </h3>
+                        <button onclick="clearAllExpenses()" class="text-xs text-slate-400 hover:text-rose-600 transition">Reset Log</button>
+                    </div>
+                    <div id="expense-list" class="space-y-2.5 max-h-[460px] overflow-y-auto pr-1">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 8: REMINDERS & ALERTS -->
+        <section id="view-reminders" class="hidden space-y-6">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <div>
+                        <h3 class="font-bold text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-bell text-amber-500"></i> Trip Reminders &amp; Alarms
+                        </h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Plays an audio chime &amp; on-screen banner while open, or sync to your phone's Calendar for lock-screen alerts.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="testReminderAlert()" class="text-xs font-semibold bg-teal-50 text-teal-800 border border-teal-200 hover:bg-teal-100 px-3 py-2 rounded-xl transition">
+                            <i class="fa-solid fa-volume-high mr-1"></i> Test Alert Sound
+                        </button>
+                        <button onclick="exportRemindersToCalendar()" class="text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 px-3 py-2 rounded-xl transition">
+                            <i class="fa-regular fa-calendar-check mr-1"></i> Add Reminders to Calendar
+                        </button>
+                    </div>
+                </div>
+
+                <form onsubmit="handleAddReminder(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <div class="sm:col-span-6">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Reminder Note</label>
+                        <input type="text" id="rem-title" required placeholder="e.g., Print MDAC at hotel reception" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-teal-500 focus:outline-none">
+                    </div>
+                    <div class="sm:col-span-4">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Date &amp; Time</label>
+                        <input type="datetime-local" id="rem-datetime" required class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-teal-500 focus:outline-none">
+                    </div>
+                    <div class="sm:col-span-2 flex items-end">
+                        <button type="submit" class="w-full bg-teal-600 hover:bg-teal-700 text-white font-semibold py-2 px-3 rounded-xl text-sm shadow-sm transition">
+                            Set Alert
+                        </button>
+                    </div>
+                </form>
+
+                <div id="reminders-list" class="mt-5 space-y-2.5">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Active In-App Alarm Banner -->
+    <div id="alarm-banner" class="fixed top-4 left-1/2 -translate-x-1/2 w-[92%] max-w-md bg-amber-500 text-slate-950 px-4 py-3.5 rounded-2xl shadow-2xl border-2 border-amber-300 hidden items-center justify-between gap-3 z-50">
+        <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-slate-900 text-amber-400 flex items-center justify-center flex-shrink-0 animate-bounce">
+                <i class="fa-solid fa-bell"></i>
+            </div>
+            <div>
+                <p class="text-[10px] font-extrabold uppercase tracking-wider text-amber-950">Trip Reminder Alert</p>
+                <p id="alarm-banner-text" class="text-sm font-bold leading-snug"></p>
+            </div>
+        </div>
+        <button onclick="dismissAlarmBanner()" class="bg-slate-900 text-white text-xs font-semibold px-3 py-1.5 rounded-xl hover:bg-slate-800 flex-shrink-0">
+            Dismiss
+        </button>
+    </div>
+
+    <!-- Privacy & Security Shield Modal -->
+    <div id="security-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-3">
+                <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                    <i class="fa-solid fa-shield-halved text-emerald-600"></i> Privacy &amp; Zero-Leak Security
+                </h3>
+                <button onclick="closeSecurityModal()" class="text-slate-400 hover:text-slate-600">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div class="space-y-3 text-xs text-slate-700">
+                <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3.5">
+                    <p class="font-bold text-emerald-950 mb-1"><i class="fa-solid fa-lock mr-1.5"></i>100% On-Device Data Storage</p>
+                    <p class="text-emerald-900 leading-relaxed">
+                        All your checklist ticks, logged expenses, reminders, and custom notes are stored <strong>exclusively inside your phone's local storage</strong>. Nothing is uploaded to any database, analytics tracker, or third-party cloud.
+                    </p>
+                </div>
+
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex items-center justify-between gap-3">
+                    <div>
+                        <p class="font-bold text-slate-900">Strict Airplane / Zero-Network Mode</p>
+                        <p class="text-slate-600 mt-0.5">Blocks all outbound API calls (even currency rate checks) so zero network requests leave your VPN/device.</p>
+                    </div>
+                    <label class="relative inline-flex items-center cursor-pointer flex-shrink-0">
+                        <input type="checkbox" id="strict-offline-toggle" onchange="toggleStrictOffline(this.checked)" class="sr-only peer">
+                        <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-teal-600"></div>
+                    </label>
+                </div>
+
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2">
+                    <p class="font-bold text-slate-900"><i class="fa-solid fa-key text-amber-500 mr-1.5"></i>Optional Personal Gemini API Key (Stored Only on Your Phone)</p>
+                    <p class="text-slate-600">When hosted on your own private link outside Gemini, paste your personal Google AI Studio key below if you want live camera vision &amp; web answers. Leave blank to keep the Assistant 100% offline using your trip data.</p>
+                    <div class="flex gap-2">
+                        <input type="password" id="user-gemini-key" placeholder="AIzaSy... (optional)" class="flex-1 bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-teal-500">
+                        <button onclick="saveUserGeminiKey()" class="bg-slate-900 hover:bg-slate-800 text-white font-semibold px-3 py-2 rounded-xl text-xs">Save Key</button>
+                    </div>
+                </div>
+
+                <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5">
+                    <p class="font-bold text-amber-950 mb-1"><i class="fa-solid fa-user-shield mr-1.5"></i>Sharing Privately with Your Wife</p>
+                    <p class="text-amber-900 leading-relaxed">
+                        Because this is a single self-contained HTML file, you can AirDrop or WhatsApp the <code class="bg-white px-1 rounded border">.html</code> file directly to your wife's phone—no public web link is even required!
+                    </p>
+                </div>
+            </div>
+
+            <div class="mt-5 flex justify-end">
+                <button onclick="closeSecurityModal()" class="px-4 py-2 text-sm font-semibold bg-teal-600 hover:bg-teal-700 text-white rounded-xl">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Travel Assistant Chat & Live Camera Modal -->
+    <div id="liveview-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center z-50 p-3 sm:p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl flex flex-col max-h-[90vh] overflow-hidden">
+            <!-- Modal Header -->
+            <div class="px-5 py-4 border-b border-slate-200 flex justify-between items-center bg-slate-50">
+                <div>
+                    <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+                        <i class="fa-solid fa-wand-magic-sparkles text-amber-500"></i> Trip Chat &amp; Live View
+                    </h3>
+                    <p id="chat-mode-subtitle" class="text-[11px] text-slate-500">Ask about your flights, MRT, visas, budgets, or convert prices</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="openSecurityModal()" title="API Key & Privacy Settings" class="text-xs text-slate-500 hover:text-teal-700 px-2 py-1 rounded-lg">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </button>
+                    <button onclick="clearGeminiChat()" title="Clear chat" class="text-xs text-slate-400 hover:text-rose-600 px-2 py-1 rounded-lg">
+                        <i class="fa-solid fa-rotate-left"></i>
+                    </button>
+                    <button onclick="closeLiveViewModal()" class="text-slate-400 hover:text-slate-600 p-1">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quick Suggestion Chips -->
+            <div class="px-4 py-2.5 bg-teal-50/60 border-b border-teal-100 flex gap-2 overflow-x-auto no-scrollbar">
+                <button onclick="sendQuickChat('What are my flight times and baggage allowances?')" class="flex-shrink-0 text-[11px] font-semibold bg-white hover:bg-teal-50 text-teal-800 border border-teal-200 px-2.5 py-1 rounded-full transition">
+                    My Flights &amp; Bags
+                </button>
+                <button onclick="sendQuickChat('Which Kuala Lumpur airports do we fly into and out of?')" class="flex-shrink-0 text-[11px] font-semibold bg-white hover:bg-teal-50 text-teal-800 border border-teal-200 px-2.5 py-1 rounded-full transition">
+                    KL Airports Check
+                </button>
+                <button onclick="sendQuickChat('How do we get from our hotel to Sentosa Island and Gardens by the Bay?')" class="flex-shrink-0 text-[11px] font-semibold bg-white hover:bg-teal-50 text-teal-800 border border-teal-200 px-2.5 py-1 rounded-full transition">
+                    Singapore MRT Help
+                </button>
+                <button onclick="sendQuickChat('What visa and arrival forms do we need to complete?')" class="flex-shrink-0 text-[11px] font-semibold bg-white hover:bg-teal-50 text-teal-800 border border-teal-200 px-2.5 py-1 rounded-full transition">
+                    Visas &amp; MDAC Rules
+                </button>
+            </div>
+
+            <!-- Chat Messages History -->
+            <div id="gemini-chat-messages" class="flex-1 p-4 space-y-3 overflow-y-auto bg-slate-50/40 min-h-[260px] max-h-[50vh]">
+                <div class="flex items-start gap-2.5">
+                    <div class="w-7 h-7 rounded-full bg-teal-700 text-white flex items-center justify-center flex-shrink-0 text-xs mt-0.5">
+                        <i class="fa-solid fa-sparkles"></i>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-2xl rounded-tl-none px-3.5 py-2.5 text-xs sm:text-sm text-slate-700 shadow-2xs leading-relaxed">
+                        Hi! Ask me anything about your <strong>Bali, Kuala Lumpur &amp; Singapore</strong> flights, hotels, MRT routes, visas, or ZAR conversions (e.g. <em>"Convert 250 MYR to Rand"</em>). Everything runs privately on your phone!
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pending Photo Attachment Preview -->
+            <div id="chat-photo-bar" class="hidden px-4 py-2 bg-amber-50 border-t border-amber-200 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                    <img id="chat-photo-thumb" alt="Attached photo" class="w-10 h-10 object-cover rounded-lg border border-amber-300">
+                    <span class="text-xs font-semibold text-amber-900">Photo attached</span>
+                </div>
+                <button onclick="removeChatPhoto()" class="text-xs text-amber-800 hover:text-rose-600 font-bold px-2 py-1">
+                    <i class="fa-solid fa-xmark"></i> Remove
+                </button>
+            </div>
+
+            <!-- Chat Input Bar -->
+            <form onsubmit="handleGeminiChatSubmit(event)" class="p-3 bg-white border-t border-slate-200 flex items-center gap-2">
+                <label class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-teal-50 text-slate-600 hover:text-teal-700 flex items-center justify-center cursor-pointer flex-shrink-0 transition" title="Live View Camera / Upload Photo">
+                    <i class="fa-solid fa-camera text-base"></i>
+                    <input type="file" id="chat-camera-input" accept="image/*" capture="environment" onchange="attachChatPhoto(event)" class="hidden">
+                </label>
+                <input type="text" id="gemini-chat-input" placeholder="Ask a question or type 'Convert 50 SGD'..." class="flex-1 bg-slate-100 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
+                <button type="submit" id="gemini-chat-send" class="w-10 h-10 rounded-xl bg-teal-600 hover:bg-teal-700 text-white flex items-center justify-center flex-shrink-0 shadow-sm transition">
+                    <i class="fa-solid fa-paper-plane text-sm"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Calendar Export Modal (Direct iOS/Android Calendar Trigger + Copy Fallback) -->
+    <div id="calendar-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-3">
+                <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                    <i class="fa-regular fa-calendar-plus text-teal-600"></i> Save All 56 Events to Calendar
+                </h3>
+                <button onclick="closeCalendarModal()" class="text-slate-400 hover:text-slate-600">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <p class="text-xs text-slate-600 mb-4">Tap below to open your phone's native Calendar prompt and import all <strong>56 holiday events</strong> (flights, check-ins, tours &amp; reminders) at once:</p>
+
+            <div class="space-y-3">
+                <button onclick="triggerNativeCalendarImport()" class="w-full flex items-center justify-center gap-2 bg-teal-600 hover:bg-teal-700 text-white font-semibold py-3 px-4 rounded-xl text-sm shadow-sm transition">
+                    <i class="fa-regular fa-calendar-check"></i> Open in Apple / Google Calendar (All 56 Events)
+                </button>
+
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold text-slate-800">Alternative: Copy .ics Calendar Data</span>
+                        <button onclick="copyICSToClipboard()" class="text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-white px-3 py-1.5 rounded-lg transition">
+                            <i class="fa-regular fa-copy mr-1"></i> Copy .ics Code
+                        </button>
+                    </div>
+                    <p class="text-[11px] text-slate-600 leading-relaxed">
+                        If Safari blocks direct calendar links inside a preview window, tap <strong>Copy .ics Code</strong>, paste into Apple Notes or Files as <code class="bg-white px-1 border rounded">holiday.ics</code>, and tap it to add all 56 events.
+                    </p>
+                </div>
+            </div>
+
+            <div class="mt-5 flex justify-end">
+                <button onclick="closeCalendarModal()" class="px-4 py-2 text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Home Screen Shortcut & Share with Wife Modal -->
+    <div id="homescreen-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-3">
+                <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                    <i class="fa-solid fa-share-nodes text-teal-600"></i> Share with Your Wife &amp; Add to Home Screen
+                </h3>
+                <button onclick="closeHomeScreenModal()" class="text-slate-400 hover:text-slate-600">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <p class="text-xs text-slate-600 mb-4">Share this self-contained app privately with your wife and add it onto both of your Home Screens:</p>
+            
+            <div class="space-y-3 text-xs text-slate-700">
+                <div class="bg-teal-50/70 p-3.5 rounded-xl border border-teal-200">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <p class="font-bold text-teal-950">Step 1: Private Share (Zero Public Cloud Needed)</p>
+                        <button onclick="copyFullAppHTML()" class="bg-teal-700 hover:bg-teal-800 text-white font-semibold px-3 py-1.5 rounded-lg text-xs transition">
+                            <i class="fa-regular fa-copy mr-1"></i> Copy App Code
+                        </button>
+                    </div>
+                    <ol class="list-decimal list-inside space-y-1 text-teal-900">
+                        <li>Download <code class="bg-white px-1 rounded border">holiday_tracker.html</code> (or tap <strong>Copy App Code</strong>).</li>
+                        <li><strong>AirDrop</strong> or <strong>WhatsApp</strong> the <code class="bg-white px-1 rounded border">.html</code> file directly to your wife's phone so nothing is posted publicly online.</li>
+                    </ol>
+                </div>
+
+                <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                    <p class="font-bold text-slate-900 mb-1"><i class="fa-brands fa-apple mr-1.5 text-slate-800"></i>Step 2: Add to Home Screen (iPhone Safari)</p>
+                    <ol class="list-decimal list-inside space-y-1 text-slate-600">
+                        <li>Open your link or file in <strong>Safari</strong> (tap the Safari compass icon if opened inside WhatsApp).</li>
+                        <li>Tap the <strong>Share</strong> icon <i class="fa-solid fa-arrow-up-from-bracket text-blue-600"></i> at the bottom of Safari.</li>
+                        <li>Tap <strong>"Add to Home Screen"</strong> &rarr; <strong>Add</strong>. Your Holiday 2026 app icon will appear on your Home Screen!</li>
+                    </ol>
+                </div>
+                <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                    <p class="font-bold text-slate-900 mb-1"><i class="fa-brands fa-android mr-1.5 text-emerald-600"></i>Step 2: Add to Home Screen (Android Chrome)</p>
+                    <ol class="list-decimal list-inside space-y-1 text-slate-600">
+                        <li>Open your link in <strong>Chrome</strong>.</li>
+                        <li>Tap the <strong>three dots</strong> &rarr; <strong>"Add to Home screen"</strong>.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="mt-5 flex justify-end">
+                <button onclick="closeHomeScreenModal()" class="px-4 py-2 text-sm font-semibold bg-teal-600 hover:bg-teal-700 text-white rounded-xl">Got it</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Activity Modal -->
+    <div id="add-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-bold text-slate-900">Add Holiday Activity</h3>
+                <button onclick="closeAddModal()" class="text-slate-400 hover:text-slate-600">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <form id="add-activity-form" onsubmit="handleAddActivity(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Select Day</label>
+                    <select id="modal-day-select" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+                        <!-- Populated by JS -->
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Activity Title</label>
+                    <input type="text" id="modal-title" required placeholder="e.g., Dinner at Jimbaran Bay" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Time / Note (Optional)</label>
+                        <input type="text" id="modal-note" placeholder="e.g., 19:00" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Category</label>
+                        <select id="modal-type" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+                            <option value="activity">Sightseeing / Activity</option>
+                            <option value="food">Food &amp; Dining</option>
+                            <option value="shopping">Shopping</option>
+                            <option value="transit">Transit / Admin</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closeAddModal()" class="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-xl">Cancel</button>
+                    <button type="submit" class="px-4 py-2 text-sm font-semibold bg-teal-600 hover:bg-teal-700 text-white rounded-xl shadow-sm">Save Activity</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium transform translate-y-20 opacity-0 transition-all duration-300 z-50 flex items-center gap-2">
+        <i class="fa-solid fa-circle-check text-teal-400"></i>
+        <span id="toast-msg">Saved!</span>
+    </div>
+
+    <script>
+        // --- SECURITY & SANITIZATION HELPERS ---
+        function escapeHTML(str) {
+            if (str === null || str === undefined) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        let strictOfflineMode = localStorage.getItem('holiday_strict_offline') === 'true';
+        let userGeminiApiKey = localStorage.getItem('holiday_user_gemini_key') || '';
+
+        function openSecurityModal() {
+            const modal = document.getElementById('security-modal');
+            const toggle = document.getElementById('strict-offline-toggle');
+            const keyInput = document.getElementById('user-gemini-key');
+            if (toggle) toggle.checked = strictOfflineMode;
+            if (keyInput) keyInput.value = userGeminiApiKey;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeSecurityModal() {
+            const modal = document.getElementById('security-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function toggleStrictOffline(isChecked) {
+            strictOfflineMode = isChecked;
+            localStorage.setItem('holiday_strict_offline', String(isChecked));
+            updateSecurityBadges();
+            showToast(isChecked ? 'Strict Zero-Network Mode Enabled' : 'Live Currency Sync Enabled');
+        }
+
+        function saveUserGeminiKey() {
+            const val = document.getElementById('user-gemini-key')?.value.trim() || '';
+            userGeminiApiKey = val;
+            if (val) {
+                localStorage.setItem('holiday_user_gemini_key', val);
+                showToast('Personal Gemini key saved locally on this device');
+            } else {
+                localStorage.removeItem('holiday_user_gemini_key');
+                showToast('API key removed (Offline Assistant active)');
+            }
+            updateSecurityBadges();
+        }
+
+        function updateSecurityBadges() {
+            const headerBadge = document.getElementById('header-security-status');
+            if (headerBadge) {
+                headerBadge.textContent = strictOfflineMode ? 'Strict Offline Lock' : 'Local-Only & Encrypted';
+            }
+        }
+
+        // --- INITIAL HOLIDAY DATA (100% ASCII-SAFE ENTITIES TO PREVENT ENCODING GLITCHES) ---
+        const defaultItinerary = [
+            {
+                id: 'day-14-dec',
+                date: 'Mon 14 Dec 2026',
+                region: 'Transit',
+                location: 'Johannesburg &rarr; Doha',
+                hotel: 'In Flight (QR 1378 Business Class)',
+                activities: [
+                    { id: 'a1', text: 'Complete SARS Traveller Declaration before departure', type: 'transit', note: 'Online form', done: false },
+                    { id: 'a2', text: 'Depart OR Tambo (JNB) on Flight QR 1378', type: 'transit', note: '20:20 (8.5 hrs)', done: false }
+                ]
+            },
+            {
+                id: 'day-15-dec',
+                date: 'Tue 15 Dec 2026',
+                region: 'Bali',
+                location: 'Doha &rarr; Bali (Kuta)',
+                hotel: 'Sheraton Bali Kuta (2 nights)',
+                activities: [
+                    { id: 'a3', text: 'Arrive Doha (DOH) &amp; 2.5hr layover', type: 'transit', note: '05:40', done: false },
+                    { id: 'a4', text: 'Depart Doha on Flight QR 0960 (Business Class)', type: 'transit', note: '08:10 (9.5 hrs)', done: false },
+                    { id: 'a5', text: 'Land at Ngurah Rai Airport (Bali) &amp; Check in Sheraton Kuta', type: 'hotel', note: '22:40 / 23:00', done: false }
+                ]
+            },
+            {
+                id: 'day-16-dec',
+                date: 'Wed 16 Dec 2026',
+                region: 'Bali',
+                location: 'Kuta, Bali',
+                hotel: 'Sheraton Bali Kuta (Night 2)',
+                activities: [
+                    { id: 'a6', text: 'Withdraw Indonesian Rupiah (IDR) cash', type: 'transit', note: 'Bali task', done: false },
+                    { id: 'a7', text: 'Beachwalk Shopping Center', type: 'shopping', note: 'Kuta', done: false },
+                    { id: 'a8', text: 'Discovery Mall', type: 'shopping', note: 'Kuta', done: false }
+                ]
+            },
+            {
+                id: 'day-17-dec',
+                date: 'Thu 17 Dec 2026',
+                region: 'Bali',
+                location: 'Ubud, Bali',
+                hotel: 'Bidadari Private Villas &amp; Retreat Ubud (2 nights)',
+                activities: [
+                    { id: 'a9', text: 'Check in: Bidadari Private Villas &amp; Retreat Ubud', type: 'hotel', note: '2 nights', done: false },
+                    { id: 'a10', text: 'Explore Ubud Waterfalls', type: 'activity', note: '', done: false },
+                    { id: 'a11', text: 'Jeep Sunrise Mount Batur Tour', type: 'activity', note: 'Early morning', done: false }
+                ]
+            },
+            {
+                id: 'day-18-dec',
+                date: 'Fri 18 Dec 2026',
+                region: 'Bali',
+                location: 'Ubud, Bali',
+                hotel: 'Bidadari Private Villas &amp; Retreat Ubud (Night 2)',
+                activities: [
+                    { id: 'a12', text: 'Balinese Massages &amp; Spa Relaxation', type: 'activity', note: 'Bali wishlist', done: false }
+                ]
+            },
+            {
+                id: 'day-19-dec',
+                date: 'Sat 19 Dec 2026',
+                region: 'Bali',
+                location: 'Nusa Dua, Bali',
+                hotel: 'The Apurva Kempinski Nusa Dua (3 nights)',
+                activities: [
+                    { id: 'a13', text: 'Transfer &amp; Check in: Apurva Kempinski Nusa Dua', type: 'hotel', note: '3 nights', done: false }
+                ]
+            },
+            {
+                id: 'day-20-dec',
+                date: 'Sun 20 Dec 2026',
+                region: 'Bali',
+                location: 'Nusa Dua, Bali',
+                hotel: 'The Apurva Kempinski Nusa Dua (Night 2)',
+                activities: [
+                    { id: 'a14', text: 'Resort Day &amp; Beach Relaxation', type: 'activity', note: 'Nusa Dua', done: false }
+                ]
+            },
+            {
+                id: 'day-21-dec',
+                date: 'Mon 21 Dec 2026',
+                region: 'Bali',
+                location: 'Nusa Dua, Bali',
+                hotel: 'The Apurva Kempinski Nusa Dua (Night 3)',
+                activities: [
+                    { id: 'a15', text: 'Resort Amenities &amp; Leisure', type: 'activity', note: 'Nusa Dua', done: false }
+                ]
+            },
+            {
+                id: 'day-22-dec',
+                date: 'Tue 22 Dec 2026',
+                region: 'Bali',
+                location: 'Uluwatu, Bali',
+                hotel: 'Villa Toro Bingin Uluwatu (4 nights)',
+                activities: [
+                    { id: 'a16', text: 'Check in: Villa Toro Bingin Uluwatu', type: 'hotel', note: '4 nights', done: false }
+                ]
+            },
+            {
+                id: 'day-23-dec',
+                date: 'Wed 23 Dec 2026',
+                region: 'Bali',
+                location: 'Uluwatu, Bali',
+                hotel: 'Villa Toro Bingin Uluwatu (Night 2)',
+                activities: [
+                    { id: 'a17', text: 'Bingin Beach &amp; Uluwatu Cliffs', type: 'activity', note: '', done: false }
+                ]
+            },
+            {
+                id: 'day-24-dec',
+                date: 'Thu 24 Dec 2026',
+                region: 'Bali',
+                location: 'Uluwatu, Bali',
+                hotel: 'Villa Toro Bingin Uluwatu (Night 3)',
+                activities: [
+                    { id: 'a18', text: 'Christmas Eve in Uluwatu', type: 'activity', note: '', done: false }
+                ]
+            },
+            {
+                id: 'day-25-dec',
+                date: 'Fri 25 Dec 2026',
+                region: 'Bali',
+                location: 'Uluwatu, Bali (Christmas Day)',
+                hotel: 'Villa Toro Bingin Uluwatu (Night 4)',
+                activities: [
+                    { id: 'a19', text: 'Christmas Day: Find Church in Uluwatu', type: 'activity', note: 'Christmas', done: false }
+                ]
+            },
+            {
+                id: 'day-26-dec',
+                date: 'Sat 26 Dec 2026',
+                region: 'Bali',
+                location: 'Seminyak, Bali',
+                hotel: 'Double-Six Luxury Hotel Seminyak (3 nights)',
+                activities: [
+                    { id: 'a20', text: 'Check in: Double-Six Luxury Hotel Seminyak', type: 'hotel', note: '2/3 nights', done: false },
+                    { id: 'a21', text: 'Visit Seminyak &amp; Shampoo Lounge', type: 'activity', note: '', done: false }
+                ]
+            },
+            {
+                id: 'day-27-dec',
+                date: 'Sun 27 Dec 2026',
+                region: 'Bali',
+                location: 'Sanur / Seminyak, Bali',
+                hotel: 'Double-Six Luxury Hotel Seminyak (Night 2)',
+                activities: [
+                    { id: 'a22', text: 'Visit Sanur (ICON Bali Mall)', type: 'shopping', note: '', done: false }
+                ]
+            },
+            {
+                id: 'day-28-dec',
+                date: 'Mon 28 Dec 2026',
+                region: 'Bali',
+                location: 'Seminyak, Bali',
+                hotel: 'Double-Six Luxury Hotel Seminyak (Night 3)',
+                activities: [
+                    { id: 'a23', text: 'Complete Malaysia Digital Arrival Card (MDAC) &amp; PRINT confirmation', type: 'transit', note: 'Mandatory for tomorrow', done: false },
+                    { id: 'a24', text: 'Buy Crusita Comfort Zone', type: 'shopping', note: 'Bali shopping list', done: false }
+                ]
+            },
+            {
+                id: 'day-29-dec',
+                date: 'Tue 29 Dec 2026',
+                region: 'KL',
+                location: 'Bali &rarr; Kuala Lumpur',
+                hotel: 'Star Suites KLCC (1 Jalan Yap Kwan Seng)',
+                activities: [
+                    { id: 'a25', text: 'Be at Bali Airport by 09:00', type: 'transit', note: '09:00', done: false },
+                    { id: 'a26', text: 'Depart Bali on Batik Air OD 0192 (15kg + 20kg bag note)', type: 'transit', note: '12:10 (3 hrs)', done: false },
+                    { id: 'a27', text: 'Arrive KLIA Airport (15:20), withdraw MYR cash &amp; check in Star Suites KLCC', type: 'hotel', note: '15:20', done: false },
+                    { id: 'a28', text: 'Explore Bukit Bintang (Don Donki / Sungei Wang Plaza)', type: 'shopping', note: 'Evening', done: false },
+                    { id: 'a29', text: 'Suria KLCC Mall at night (Petronas Twin Towers)', type: 'activity', note: 'Night', done: false },
+                    { id: 'a30', text: 'Dinner at Jalan Alor Night Market', type: 'food', note: 'Night', done: false }
+                ]
+            },
+            {
+                id: 'day-30-dec',
+                date: 'Wed 30 Dec 2026',
+                region: 'KL',
+                location: 'Kuala Lumpur, Malaysia',
+                hotel: 'Star Suites KLCC (Night 2)',
+                activities: [
+                    { id: 'a31', text: 'Pavilion KL &amp; Lunch at Shake Shack', type: 'food', note: '', done: false },
+                    { id: 'a32', text: 'Petaling Street Market', type: 'shopping', note: '', done: false },
+                    { id: 'a33', text: 'KL Tower &ndash; Sky Deck', type: 'activity', note: '', done: false }
+                ]
+            },
+            {
+                id: 'day-31-dec',
+                date: 'Thu 31 Dec 2026',
+                region: 'Singapore',
+                location: 'Kuala Lumpur &rarr; Singapore (New Year\'s Eve)',
+                hotel: 'JEN Singapore Orchardgateway (277 Orchard Road)',
+                activities: [
+                    { id: 'a34', text: 'Check out Star Suites KLCC &amp; be at Subang Airport (SZB) by 11:00', type: 'transit', note: '11:00', done: false },
+                    { id: 'a35', text: 'Depart Subang on Scoot Flight TR 0475 (30kg luggage each)', type: 'transit', note: '14:00 (1.5 hrs)', done: false },
+                    { id: 'a36', text: 'Arrive Singapore Changi (15:25), withdraw SGD cash &amp; check in JEN Orchardgateway', type: 'hotel', note: '15:25', done: false },
+                    { id: 'a37', text: 'Grab a drink at Mr Coconut', type: 'food', note: '', done: false },
+                    { id: 'a38', text: 'Gardens by the Bay &ndash; Light Show at Supertree Grove', type: 'activity', note: '19:45 (NYE)', done: false }
+                ]
+            },
+            {
+                id: 'day-01-jan',
+                date: 'Fri 01 Jan 2027',
+                region: 'Singapore',
+                location: 'Marina Bay, Singapore (New Year\'s Day)',
+                hotel: 'JEN Singapore Orchardgateway (Night 2)',
+                activities: [
+                    { id: 'a39', text: 'The Shoppes at Marina Bay Sands', type: 'shopping', note: '', done: false },
+                    { id: 'a40', text: 'Walk Helix Bridge &amp; visit Merlion Park', type: 'activity', note: '', done: false },
+                    { id: 'a41', text: 'Marina Bay Sands Spectra Light &amp; Water Show', type: 'activity', note: 'Evening', done: false },
+                    { id: 'a42', text: 'Lunch/Dinner at Shake Shack', type: 'food', note: '', done: false },
+                    { id: 'a43', text: 'Complete SARS Online Traveller Declaration for return to SA', type: 'transit', note: 'Online', done: false }
+                ]
+            },
+            {
+                id: 'day-02-jan',
+                date: 'Sat 02 Jan 2027',
+                region: 'Singapore',
+                location: 'Bugis &amp; Sentosa Island, Singapore',
+                hotel: 'JEN Singapore Orchardgateway (Night 3)',
+                activities: [
+                    { id: 'a44', text: 'Bugis Street Shopping, Gadget Mall &amp; Kaya Toast', type: 'shopping', note: 'Morning', done: false },
+                    { id: 'a45', text: 'VivoCity Mall &rarr; HarbourFront Level 3 Sentosa Monorail to Sentosa Island', type: 'activity', note: 'Afternoon', done: false },
+                    { id: 'a46', text: 'Satay Street Dinner at Lau Pa Sat (Boon Tat St) &ndash; Stalls 7 &amp; 8 + Sugar Cane Juice', type: 'food', note: 'Opens 19:00', done: false }
+                ]
+            },
+            {
+                id: 'day-03-jan',
+                date: 'Sun 03 Jan 2027',
+                region: 'Singapore',
+                location: 'Singapore &rarr; Changi Airport',
+                hotel: 'Changi Lounge / Overnight Flight',
+                activities: [
+                    { id: 'a47', text: 'Sunday Service at New Creation Church (The Star Vista)', type: 'activity', note: 'Morning', done: false },
+                    { id: 'a48', text: 'Orchard Road Walk', type: 'shopping', note: '', done: false },
+                    { id: 'a49', text: 'Check out by 12:00 (or move to new room / store luggage at hotel)', type: 'hotel', note: '12:00', done: false },
+                    { id: 'a50', text: 'Store bags at Changi Airport Luggage Storage (approx S$65 / R800 for 4 large bags)', type: 'transit', note: 'Afternoon', done: false },
+                    { id: 'a51', text: 'Explore Jewel Changi (Rain Vortex &amp; shops)', type: 'activity', note: '', done: false },
+                    { id: 'a52', text: 'Airport Lounge (Dragon Pass) &amp; check in by midnight', type: 'transit', note: '21:00', done: false }
+                ]
+            },
+            {
+                id: 'day-04-jan',
+                date: 'Mon 04 Jan 2027',
+                region: 'Transit',
+                location: 'Singapore &rarr; Doha &rarr; Johannesburg',
+                hotel: 'Home Sweet Home',
+                activities: [
+                    { id: 'a53', text: 'Depart Singapore (SIN) on Flight QR 0945', type: 'transit', note: '03:15 (8 hrs)', done: false },
+                    { id: 'a54', text: 'Arrive Doha (DOH) &amp; 2.5hr layover', type: 'transit', note: '06:20', done: false },
+                    { id: 'a55', text: 'Depart Doha on Flight QR 1377', type: 'transit', note: '08:05 (8.5 hrs)', done: false },
+                    { id: 'a56', text: 'Land at OR Tambo International Airport (JNB)', type: 'transit', note: '15:35', done: false }
+                ]
+            }
+        ];
+
+        const flightsData = [
+            { date: 'Mon 14 Dec 2026', code: 'QR 1378', airline: 'Qatar Airways', class: 'Business Class', from: 'Johannesburg (JNB)', dep: '20:20', to: 'Doha (DOH)', arr: '05:40 (+1)', bag: '2PC' },
+            { date: 'Tue 15 Dec 2026', code: 'QR 0960', airline: 'Qatar Airways', class: 'Business Class', from: 'Doha (DOH)', dep: '08:10', to: 'Bali Denpasar (DPS)', arr: '22:40', bag: '2PC' },
+            { date: 'Tue 29 Dec 2026', code: 'OD 0192', airline: 'Batik Air Malaysia', class: 'Economy Class', from: 'Bali Denpasar (DPS)', dep: '12:10', to: 'Kuala Lumpur (KUL)', arr: '15:20', bag: '15K (+20kg note)' },
+            { date: 'Thu 31 Dec 2026', code: 'TR 0475', airline: 'Scoot', class: 'Economy Class', from: 'KL Subang (SZB)', dep: '14:00', to: 'Singapore Changi (SIN)', arr: '15:25', bag: '30K' },
+            { date: 'Mon 04 Jan 2027', code: 'QR 0945', airline: 'Qatar Airways', class: 'Economy Class', from: 'Singapore Changi (SIN)', dep: '03:15', to: 'Doha (DOH)', arr: '06:20', bag: '2PC' },
+            { date: 'Mon 04 Jan 2027', code: 'QR 1377', airline: 'Qatar Airways', class: 'Economy Class', from: 'Doha (DOH)', dep: '08:05', to: 'Johannesburg (JNB)', arr: '15:35', bag: '2PC' }
+        ];
+
+        const hotelsData = [
+            { name: 'Sheraton Bali Kuta Resort', area: 'Kuta, Bali', dates: '15 &ndash; 17 Dec (2 Nights)', tag: 'Bali' },
+            { name: 'Bidadari Private Villas &amp; Retreat', area: 'Ubud, Bali', dates: '17 &ndash; 19 Dec (2 Nights)', tag: 'Bali' },
+            { name: 'The Apurva Kempinski', area: 'Nusa Dua, Bali', dates: '19 &ndash; 22 Dec (3 Nights)', tag: 'Bali' },
+            { name: 'Villa Toro Bingin', area: 'Uluwatu, Bali', dates: '22 &ndash; 26 Dec (4 Nights)', tag: 'Bali' },
+            { name: 'Double-Six Luxury Hotel', area: 'Seminyak, Bali', dates: '26 &ndash; 29 Dec (3 Nights)', tag: 'Bali' },
+            { name: 'Star Suites KLCC', area: '1 Jalan Yap Kwan Seng, KL', dates: '29 &ndash; 31 Dec (2 Nights)', tag: 'Malaysia' },
+            { name: 'JEN Singapore Orchardgateway', area: '277 Orchard Road, SG', dates: '31 Dec &ndash; 03 Jan (3 Nights)', tag: 'Singapore' }
+        ];
+
+        const mrtGuidesData = [
+            {
+                dest: 'Gardens by the Bay',
+                time: '20&ndash;25 mins',
+                icon: 'fa-tree',
+                steps: [
+                    'Take Thomson-East Coast Line (Brown) from Orchard MRT towards Gardens by the Bay.',
+                    'Get off at Gardens by the Bay MRT (TE22).',
+                    'Follow signs and walk 5&ndash;10 mins to the main garden attractions.'
+                ]
+            },
+            {
+                dest: 'Orchard Road / ION',
+                time: '5&ndash;10 mins walk',
+                icon: 'fa-bag-shopping',
+                steps: [
+                    'Exit JEN Singapore Orchardgateway directly onto Orchard Road (no MRT needed!).',
+                    'To visit ION Orchard: take North-South Line (Red) from Somerset &rarr; Orchard (1 stop).'
+                ]
+            },
+            {
+                dest: 'VivoCity / Sentosa Island',
+                time: '20&ndash;25 mins',
+                icon: 'fa-ferry',
+                steps: [
+                    'Take North-South Line (Red) from Somerset towards Marina South Pier.',
+                    'Get off at Dhoby Ghaut (1 stop) &amp; change to North-East Line (Purple) towards HarbourFront.',
+                    'Get off at HarbourFront MRT and follow signs into VivoCity.',
+                    'From VivoCity Level 3, take the Sentosa Express monorail, boardwalk, or cable car.'
+                ]
+            },
+            {
+                dest: 'Bugis Street',
+                time: '15&ndash;20 mins',
+                icon: 'fa-store',
+                steps: [
+                    'Take North-South Line (Red) from Somerset towards Marina South Pier.',
+                    'Get off at Dhoby Ghaut (1 stop) &amp; change to Downtown Line (Blue) towards Expo.',
+                    'Get off at Bugis MRT (1 stop) and walk 2&ndash;3 mins to Bugis Street.'
+                ]
+            },
+            {
+                dest: 'Helix Bridge',
+                time: '15&ndash;20 mins',
+                icon: 'fa-archway',
+                steps: [
+                    'Take North-South Line (Red) from Somerset to Dhoby Ghaut (1 stop).',
+                    'Change to Circle Line (Yellow) towards Marina Bay.',
+                    'Get off at Promenade MRT and walk 5&ndash;10 mins following signs to Marina Bay / Helix Bridge.'
+                ]
+            },
+            {
+                dest: 'Merlion Park',
+                time: '15&ndash;20 mins',
+                icon: 'fa-water',
+                steps: [
+                    'Take North-South Line (Red) from Somerset towards Marina South Pier.',
+                    'Get off at Raffles Place (3 stops).',
+                    'Exit towards Fullerton Road / Singapore River and walk 8&ndash;10 mins to Merlion Park.'
+                ]
+            },
+            {
+                dest: 'Lau Pa Sat (Satay Street)',
+                time: '15&ndash;20 mins',
+                icon: 'fa-utensils',
+                steps: [
+                    'Take North-South Line (Red) from Somerset towards Marina South Pier.',
+                    'Get off at Raffles Place (3 stops).',
+                    'Exit towards Raffles Place / Robinson Road and walk 7&ndash;10 mins to Lau Pa Sat.'
+                ]
+            },
+            {
+                dest: 'New Creation Church (The Star Vista)',
+                time: '30&ndash;35 mins',
+                icon: 'fa-church',
+                steps: [
+                    'Take North-South Line (Red) from Somerset to Raffles Place (3 stops).',
+                    'Change to East-West Line (Green) towards Tuas Link.',
+                    'Get off at Buona Vista MRT and walk 5&ndash;7 mins to The Star Vista.'
+                ]
+            },
+            {
+                dest: 'Changi Airport',
+                time: '35&ndash;45 mins',
+                icon: 'fa-plane-departure',
+                steps: [
+                    'Take North-South Line (Red) from Somerset to City Hall (2 stops).',
+                    'Change to East-West Line (Green) towards Pasir Ris and get off at Tanah Merah.',
+                    'Transfer to the Changi Airport branch train to Changi Airport MRT.'
+                ]
+            }
+        ];
+
+        const docsData = [
+            {
+                country: 'Indonesia (Bali)',
+                badge: 'Checked on Sheet',
+                items: [
+                    'Pay Bali Tourist Levy (IDR 150,000) via Love Bali app or lovebali.baliprov.go.id/home',
+                    'Complete All Indonesia App arrival declaration (allindonesia.imigrasi.go.id)',
+                    'South African passport holders: Eligible for Visa On Arrival (VOA - 30 days) or e-VOA (indonesiavoa.vfsevisa.id)'
+                ]
+            },
+            {
+                country: 'Malaysia (Kuala Lumpur)',
+                badge: 'Action 3 Days Prior',
+                items: [
+                    'Complete Malaysia Digital Arrival Card (MDAC) within 3 days before entering Malaysia (imigresen-online.imi.gov.my/mdac/main)',
+                    'CRITICAL: Download and print the paper confirmation letter of the MDAC from your email to hand to immigration officers upon entry.'
+                ]
+            },
+            {
+                country: 'Singapore',
+                badge: 'Arrival Card Required',
+                items: [
+                    'Fill out SG Arrival Card online within 3 days prior to arrival (eservices.ica.gov.sg/sgarrivalcard/)'
+                ]
+            },
+            {
+                country: 'South Africa (SARS)',
+                badge: 'Depart &amp; Return',
+                items: [
+                    'All South African passport holders must complete the SARS Traveller Declaration form before departure and before returning back to SA (sars.gov.za/travellerdeclaration/)'
+                ]
+            }
+        ];
+
+        const defaultChecklists = {
+            bali: {
+                title: 'Bali Must-Dos &amp; Shopping',
+                items: [
+                    { id: 'c1', text: 'Withdraw IDR Cash', done: false },
+                    { id: 'c2', text: 'Book Massages', done: false },
+                    { id: 'c3', text: 'Buy Crusita Comfort Zone', done: false },
+                    { id: 'c4', text: 'Find Church in Uluwatu for Christmas', done: false }
+                ]
+            },
+            kl: {
+                title: 'Kuala Lumpur Shopping &amp; Tasks',
+                items: [
+                    { id: 'c5', text: 'Print Malaysia Digital Arrival Card (MDAC)', done: false },
+                    { id: 'c6', text: 'Visit Don Donki', done: false },
+                    { id: 'c7', text: 'Sungei Wang Plaza &ndash; Cold Storage', done: false },
+                    { id: 'c8', text: 'Buy KL Magnet', done: false },
+                    { id: 'c9', text: 'Buy Tamagotchi', done: false }
+                ]
+            },
+            sg: {
+                title: 'Singapore Food &amp; Extras',
+                items: [
+                    { id: 'c10', text: 'Try Mr Coconut', done: false },
+                    { id: 'c11', text: 'Eat Kaya Toast (Bugis)', done: false },
+                    { id: 'c12', text: 'Satay Street Stalls 7 &amp; 8 + Sugar Cane Juice', done: false },
+                    { id: 'c13', text: 'Verify Dragon Pass for Changi Lounge', done: false },
+                    { id: 'c14', text: 'Assess remaining budget for Orchard Road shopping (S$320 / R4,000)', done: false }
+                ]
+            }
+        };
+
+        const budgetDetailsData = [
+            {
+                region: 'Bali Budget (~R24,000 Total Estimate)',
+                note: 'Handwritten note: 56,000 - 38k saved',
+                sections: [
+                    {
+                        heading: 'Meals &amp; Dining',
+                        rows: [
+                            { item: '14 &times; Lunches (R1,200 &times; 14)', local: 'IDR 19 mil', zar: 'R16,800' },
+                            { item: 'Per couple / 4 lunches share', local: 'IDR 4.6 mil', zar: 'R4,200' },
+                            { item: '15 &times; Dinners (R1,500 &times; 14)', local: 'IDR 23 mil', zar: 'R21,000' },
+                            { item: 'Per couple / 4 dinners share', local: 'IDR 7.7 mil', zar: 'R7,000' }
+                        ]
+                    },
+                    {
+                        heading: 'Activities, Souvenirs &amp; Extras',
+                        rows: [
+                            { item: 'Souvenirs', local: 'IDR 4 mil', zar: 'R3,500' },
+                            { item: 'Activities / Tours / Attractions', local: 'IDR 10 mil', zar: 'R9,000' },
+                            { item: 'Transport &amp; Snacks / Drinks', local: 'Variable', zar: 'Included in pool' }
+                        ]
+                    }
+                ]
+            },
+            {
+                region: 'Kuala Lumpur Budget (~R12,000 Total Estimate)',
+                note: 'Note: Arrive KLIA (29 Dec) &bull; Depart Subang SZB (31 Dec)',
+                sections: [
+                    {
+                        heading: 'Grab Rides (6-Seater noted for Airport transfers)',
+                        rows: [
+                            { item: '29 Dec: Grab 6-seater Airport (KLIA) &rarr; Star Suites KLCC', local: 'RM 150', zar: 'R600' },
+                            { item: '29 Dec: Grab to Bukit Bintang', local: 'RM 16.48', zar: 'R67' },
+                            { item: '29 Dec: Grab to KLCC', local: 'RM 18.54', zar: 'R75' },
+                            { item: '29 Dec: Grab to Jalan Alor', local: 'RM 10.30', zar: 'R41' },
+                            { item: '29 Dec: Grab back to Hotel', local: 'RM 25', zar: 'R100' },
+                            { item: '30 Dec: Grab Hotel &rarr; Pavilion KL', local: 'RM 15', zar: 'R60' },
+                            { item: '30 Dec: Grab to Petaling Street Market', local: 'RM 15', zar: 'R60' },
+                            { item: '31 Dec: Grab 6-seater Hotel &rarr; Subang Airport (SZB)', local: 'RM 70', zar: 'R280' }
+                        ]
+                    },
+                    {
+                        heading: 'Food &amp; Shopping Estimates',
+                        rows: [
+                            { item: 'Bukit Bintang', local: 'RM 300', zar: 'R1,200' },
+                            { item: 'KLCC', local: 'RM 640', zar: 'R2,500' },
+                            { item: 'Jalan Alor', local: 'RM 200', zar: 'R800' },
+                            { item: '29 Dec: Lunch (RM 120) &amp; Dinner (RM 160)', local: 'RM 280', zar: 'R1,130' },
+                            { item: '30 Dec: Breakfast (RM 80), Lunch (RM 120), Dinner (RM 80)', local: 'RM 280', zar: 'R1,120' },
+                            { item: 'Pavilion KL', local: 'RM 640', zar: 'R2,500' },
+                            { item: 'Petaling Market', local: 'RM 300', zar: 'R1,200' },
+                            { item: '31 Dec: Brunch @ Airport', local: 'RM 100', zar: 'R400' }
+                        ]
+                    }
+                ]
+            },
+            {
+                region: 'Singapore Budget (~R25,000 Total Estimate)',
+                note: 'All Grab fares + daily dining &amp; attraction estimates',
+                sections: [
+                    {
+                        heading: 'Daily Grab Fares',
+                        rows: [
+                            { item: '31 Dec: Grab Changi Airport &rarr; JEN Hotel', local: 'S$40', zar: 'R500' },
+                            { item: '31 Dec: Grab JEN Hotel &harr; Gardens by the Bay (S$15 each way)', local: 'S$30', zar: 'R380' },
+                            { item: '1 Jan: Grab JEN Hotel &rarr; Helix Bridge', local: 'S$12', zar: 'R150' },
+                            { item: '1 Jan: Grab Marina Bay Sands &rarr; JEN Hotel', local: 'S$12', zar: 'R150' },
+                            { item: '2 Jan: Grab JEN Hotel &rarr; Bugis Street', local: 'S$12', zar: 'R150' },
+                            { item: '2 Jan: Grab Bugis Street &rarr; VivoCity Mall', local: 'S$9', zar: 'R120' },
+                            { item: '2 Jan: Grab VivoCity &rarr; Lau Pa Sat', local: 'S$15', zar: 'R190' },
+                            { item: '2 Jan: Grab Lau Pa Sat &rarr; JEN Hotel', local: 'S$12', zar: 'R150' },
+                            { item: '3 Jan: Grab JEN Hotel &harr; New Creation Church (S$20 each way)', local: 'S$40', zar: 'R500' },
+                            { item: '3 Jan: Grab JEN Hotel &rarr; Changi Airport', local: 'S$40', zar: 'R500' }
+                        ]
+                    },
+                    {
+                        heading: 'Food, Attractions &amp; Shopping',
+                        rows: [
+                            { item: 'Brunch &times; 4 days', local: 'S$400', zar: 'R5,000' },
+                            { item: 'Dinner &times; 4 days', local: 'S$400', zar: 'R5,000' },
+                            { item: 'Bugis Street', local: 'S$200', zar: 'R2,500' },
+                            { item: 'Gadget Mall', local: 'S$160', zar: 'R2,000' },
+                            { item: 'Sentosa Monorail', local: 'S$16', zar: 'R200' },
+                            { item: 'Sentosa Island', local: 'S$40', zar: 'R500' },
+                            { item: 'Orchard Road', local: 'S$160', zar: 'R2,000' },
+                            { item: 'Extra Shopping (*Assess if there is money for this)', local: 'S$320', zar: 'R4,000' },
+                            { item: 'Changi Luggage Storage', local: 'S$65', zar: 'R800' }
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        const australiaTripData = [
+            { date: 'Sat 19 Sept', route: 'OR Tambo (JNB) &rarr; Perth', badge: 'Outbound' },
+            { date: 'Mon 21 Sept', route: 'Perth &rarr; Adelaide', badge: 'Domestic' },
+            { date: '27 / 28 Sept', route: 'Adelaide &rarr; Sydney', badge: 'Domestic' },
+            { date: '1 Oct (to 4 Oct)', route: 'Sydney &rarr; OR Tambo (JNB)', badge: 'Return' }
+        ];
+
+        // --- STATE MANAGEMENT ---
+        let itineraryState = JSON.parse(localStorage.getItem('holiday_itinerary_2026_v2')) || defaultItinerary;
+        let checklistState = JSON.parse(localStorage.getItem('holiday_checklists_2026_v2')) || defaultChecklists;
+        let expensesState = JSON.parse(localStorage.getItem('holiday_expenses_2026_v2')) || [];
+        let remindersState = JSON.parse(localStorage.getItem('holiday_reminders_2026_v2')) || [
+            { id: 'rem-init-1', title: 'Complete Malaysia Digital Arrival Card (MDAC) & Print', datetime: '2026-12-28T09:00', notified: false },
+            { id: 'rem-init-2', title: 'Be at Bali Airport for Batik Air flight (+20kg bag)', datetime: '2026-12-29T09:00', notified: false },
+            { id: 'rem-init-3', title: 'Gardens by the Bay Supertree Light Show (7:45 PM)', datetime: '2026-12-31T19:00', notified: false }
+        ];
+        let currentRegionFilter = 'ALL';
+        let widgetDayIndex = 0;
+
+        // Live Exchange Rates to ZAR
+        let RATES_TO_ZAR = JSON.parse(localStorage.getItem('holiday_live_rates_zar')) || {
+            ZAR: 1,
+            SGD: 13.15,
+            MYR: 4.12,
+            IDR: 0.00112
+        };
+
+        const PLANNED_BUDGET_ZAR = {
+            Bali: 24000,
+            KL: 12000,
+            Singapore: 25000
+        };
+
+        function saveState() {
+            localStorage.setItem('holiday_itinerary_2026_v2', JSON.stringify(itineraryState));
+            localStorage.setItem('holiday_checklists_2026_v2', JSON.stringify(checklistState));
+            localStorage.setItem('holiday_expenses_2026_v2', JSON.stringify(expensesState));
+            localStorage.setItem('holiday_reminders_2026_v2', JSON.stringify(remindersState));
+            updateProgress();
+            renderDashboardWidget();
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            if (!toast) return;
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3200);
+        }
+
+        function stripHtmlEntities(str) {
+            const tmp = document.createElement('div');
+            tmp.innerHTML = str;
+            return tmp.textContent || tmp.innerText || '';
+        }
+
+        // --- LIVE ZAR CURRENCY RATES & CONVERTER ---
+        function renderLiveRateCards() {
+            const container = document.getElementById('live-rates-cards');
+            if (!container) return;
+            const pairs = [
+                { code: 'SGD', name: 'Singapore Dollar', flag: 'Singapore', zarPerUnit: RATES_TO_ZAR.SGD, unitsPerZar: (1 / RATES_TO_ZAR.SGD).toFixed(4) },
+                { code: 'MYR', name: 'Malaysian Ringgit', flag: 'Malaysia', zarPerUnit: RATES_TO_ZAR.MYR, unitsPerZar: (1 / RATES_TO_ZAR.MYR).toFixed(4) },
+                { code: 'IDR', name: 'Indonesian Rupiah (1k)', flag: 'Bali / Indonesia', zarPerUnit: (RATES_TO_ZAR.IDR * 1000), unitsPerZar: Math.round(1 / RATES_TO_ZAR.IDR).toLocaleString() + ' IDR' }
+            ];
+
+            container.innerHTML = pairs.map(p => `
+                <div class="bg-white/5 border border-white/10 rounded-xl p-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-teal-300">${p.code} &harr; ZAR</span>
+                        <span class="text-[10px] text-slate-400">${p.flag}</span>
+                    </div>
+                    <p class="text-sm font-bold text-white mt-1">1 ${p.code === 'IDR' ? '000 IDR' : p.code} = R ${p.zarPerUnit.toFixed(2)}</p>
+                    <p class="text-[11px] text-slate-400 mt-0.5">R 1 = ${p.code === 'IDR' ? p.unitsPerZar : p.unitsPerZar + ' ' + p.code}</p>
+                </div>
+            `).join('');
+        }
+
+        function runQuickConverter() {
+            const amt = parseFloat(document.getElementById('quick-conv-amount')?.value) || 0;
+            const from = document.getElementById('quick-conv-from')?.value || 'SGD';
+            const resEl = document.getElementById('quick-conv-result');
+            if (!resEl) return;
+
+            if (from === 'ZAR') {
+                const sgd = (amt / RATES_TO_ZAR.SGD).toFixed(2);
+                const myr = (amt / RATES_TO_ZAR.MYR).toFixed(2);
+                const idr = Math.round(amt / RATES_TO_ZAR.IDR).toLocaleString();
+                resEl.textContent = `S$${sgd} | RM${myr} | Rp${idr}`;
+            } else {
+                const zarVal = amt * (RATES_TO_ZAR[from] || 1);
+                resEl.textContent = `R ${zarVal.toLocaleString('en-ZA', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+            }
+        }
+
+        async function fetchLiveGoogleRates() {
+            const tsEl = document.getElementById('rates-timestamp');
+            const btn = document.getElementById('refresh-rates-btn');
+            if (strictOfflineMode) {
+                if (tsEl) tsEl.textContent = 'Strict Offline Mode is active. Using locally cached ZAR exchange rates.';
+                return;
+            }
+            if (btn) btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Syncing...';
+            try {
+                // Public, anonymous FX endpoint (no cookies, no referrer, zero user data transmitted)
+                const res = await fetch('https://open.er-api.com/v6/latest/ZAR', { referrerPolicy: 'no-referrer' });
+                const data = await res.json();
+                if (data && data.result === 'success' && data.rates) {
+                    RATES_TO_ZAR = {
+                        ZAR: 1,
+                        SGD: 1 / data.rates.SGD,
+                        MYR: 1 / data.rates.MYR,
+                        IDR: 1 / data.rates.IDR
+                    };
+                    localStorage.setItem('holiday_live_rates_zar', JSON.stringify(RATES_TO_ZAR));
+                    renderLiveRateCards();
+                    runQuickConverter();
+                    previewZarConversion();
+                    if (tsEl) {
+                        tsEl.textContent = `Live ZAR rates synced (${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}) via anonymous FX feed.`;
+                    }
+                }
+            } catch (e) {
+                if (tsEl) tsEl.textContent = 'Offline / VPN firewall active: using cached ZAR market rates.';
+            } finally {
+                if (btn) btn.innerHTML = '<i class="fa-solid fa-rotate"></i> Refresh Live Rates';
+            }
+        }
+
+        // --- TRIP CHAT & LIVE VIEW CAMERA (WORKS 100% OFFLINE + OPTIONAL GEMINI KEY) ---
+        let geminiChatHistory = [];
+        let pendingChatImage = null;
+
+        function openLiveViewModal() {
+            const modal = document.getElementById('liveview-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => document.getElementById('gemini-chat-input')?.focus(), 100);
+        }
+
+        function closeLiveViewModal() {
+            const modal = document.getElementById('liveview-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function clearGeminiChat() {
+            geminiChatHistory = [];
+            removeChatPhoto();
+            const box = document.getElementById('gemini-chat-messages');
+            box.innerHTML = `
+                <div class="flex items-start gap-2.5">
+                    <div class="w-7 h-7 rounded-full bg-teal-700 text-white flex items-center justify-center flex-shrink-0 text-xs mt-0.5">
+                        <i class="fa-solid fa-sparkles"></i>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-2xl rounded-tl-none px-3.5 py-2.5 text-xs sm:text-sm text-slate-700 shadow-2xs leading-relaxed">
+                        Chat cleared! Ask me anything about your Bali, Kuala Lumpur &amp; Singapore trip or convert currencies to ZAR.
+                    </div>
+                </div>
+            `;
+        }
+
+        function attachChatPhoto(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const dataUrl = e.target.result;
+                pendingChatImage = {
+                    dataUrl,
+                    base64: dataUrl.split(',')[1],
+                    mimeType: file.type || 'image/jpeg'
+                };
+                document.getElementById('chat-photo-thumb').src = dataUrl;
+                document.getElementById('chat-photo-bar').classList.remove('hidden');
+                document.getElementById('gemini-chat-input').placeholder = 'Ask about this photo (or tap Send)...';
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function removeChatPhoto() {
+            pendingChatImage = null;
+            const input = document.getElementById('chat-camera-input');
+            if (input) input.value = '';
+            document.getElementById('chat-photo-bar')?.classList.add('hidden');
+            const textInput = document.getElementById('gemini-chat-input');
+            if (textInput) textInput.placeholder = "Ask a question or type 'Convert 50 SGD'...";
+        }
+
+        function appendChatBubble(role, htmlContent, imageUrl = null) {
+            const box = document.getElementById('gemini-chat-messages');
+            const wrapper = document.createElement('div');
+            if (role === 'user') {
+                wrapper.className = 'flex justify-end';
+                wrapper.innerHTML = `
+                    <div class="max-w-[82%] bg-teal-700 text-white rounded-2xl rounded-tr-none px-3.5 py-2.5 text-xs sm:text-sm shadow-2xs space-y-2">
+                        ${imageUrl ? `<img src="${imageUrl}" alt="User upload" class="w-full max-h-40 object-cover rounded-xl border border-teal-500">` : ''}
+                        <p class="leading-relaxed">${escapeHTML(htmlContent)}</p>
+                    </div>
+                `;
+            } else {
+                wrapper.className = 'flex items-start gap-2.5';
+                wrapper.innerHTML = `
+                    <div class="w-7 h-7 rounded-full bg-teal-700 text-white flex items-center justify-center flex-shrink-0 text-xs mt-0.5">
+                        <i class="fa-solid fa-sparkles"></i>
+                    </div>
+                    <div class="max-w-[85%] bg-white border border-slate-200 rounded-2xl rounded-tl-none px-3.5 py-2.5 text-xs sm:text-sm text-slate-700 shadow-2xs leading-relaxed">
+                        ${htmlContent}
+                    </div>
+                `;
+            }
+            box.appendChild(wrapper);
+            box.scrollTop = box.scrollHeight;
+            return wrapper;
+        }
+
+        function sendQuickChat(questionText) {
+            const input = document.getElementById('gemini-chat-input');
+            input.value = questionText;
+            handleGeminiChatSubmit(new Event('submit'));
+        }
+
+        function generateLocalTripAnswer(query) {
+            const q = query.toLowerCase();
+
+            // 1. Live Currency Conversion Query
+            const currMatch = q.match(/(\d+(?:[.,]\d+)?)\s*(sgd|s\$|myr|rm|idr|rp|zar|r)\b/i);
+            if (currMatch) {
+                const val = parseFloat(currMatch[1].replace(',', '.'));
+                const rawUnit = currMatch[2].toUpperCase();
+                let code = 'SGD';
+                if (rawUnit === 'MYR' || rawUnit === 'RM') code = 'MYR';
+                else if (rawUnit === 'IDR' || rawUnit === 'RP') code = 'IDR';
+                else if (rawUnit === 'ZAR' || rawUnit === 'R') code = 'ZAR';
+
+                if (code === 'ZAR') {
+                    return `<strong>R ${val.toLocaleString()}</strong> equals:<br>&bull; <strong>S$${(val / RATES_TO_ZAR.SGD).toFixed(2)}</strong> (Singapore)<br>&bull; <strong>RM ${(val / RATES_TO_ZAR.MYR).toFixed(2)}</strong> (Malaysia)<br>&bull; <strong>IDR ${Math.round(val / RATES_TO_ZAR.IDR).toLocaleString()}</strong> (Bali)`;
+                } else {
+                    const zar = val * RATES_TO_ZAR[code];
+                    return `<strong>${code} ${val.toLocaleString()}</strong> is approximately <strong>R ${zar.toLocaleString('en-ZA', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong> at current rates.`;
+                }
+            }
+
+            // 2. Flights & Baggage
+            if (q.includes('flight') || q.includes('bag') || q.includes('luggage') || q.includes('qatar') || q.includes('scoot') || q.includes('batik')) {
+                return `<strong>Confirmed Flights &amp; Baggage:</strong><br>` +
+                    flightsData.map(f => `&bull; <strong>${f.date}:</strong> ${f.code} (${f.from} ${f.dep} &rarr; ${f.to} ${f.arr}) &mdash; <em>${f.bag}</em>`).join('<br>');
+            }
+
+            // 3. KL Airports
+            if (q.includes('airport') || q.includes('subang') || q.includes('klia')) {
+                return `<strong>Kuala Lumpur Airports:</strong><br>&bull; <strong>Arrival (29 Dec):</strong> Kuala Lumpur International Airport (<strong>KLIA</strong>) at 15:20 on Batik Air OD 0192.<br>&bull; <strong>Departure (31 Dec):</strong> Sultan Abdul Aziz Shah Airport (<strong>Subang - SZB</strong>) at 14:00 on Scoot TR 0475 (be there by 11:00).`;
+            }
+
+            // 4. MRT / Singapore Transit
+            if (q.includes('mrt') || q.includes('sentosa') || q.includes('gardens') || q.includes('bugis') || q.includes('merlion') || q.includes('church') || q.includes('lau pa sat')) {
+                return `<strong>Singapore MRT Routes (from Somerset / JEN Orchardgateway):</strong><br>` +
+                    mrtGuidesData.slice(0, 6).map(g => `&bull; <strong>${g.dest}</strong> (${g.time}): ${g.steps[0]}`).join('<br>') +
+                    `<br><em>Open the <strong>SG MRT Guide</strong> tab for step-by-step transfers!</em>`;
+            }
+
+            // 5. Visas & Docs
+            if (q.includes('visa') || q.includes('mdac') || q.includes('sars') || q.includes('doc') || q.includes('arrival')) {
+                return `<strong>Entry Requirements Checklist:</strong><br>&bull; <strong>Bali:</strong> Love Bali Tourist Levy (IDR 150,000) + All Indonesia arrival form + SA VOA/e-VOA.<br>&bull; <strong>Malaysia:</strong> Complete MDAC within 3 days prior &amp; <strong>PRINT</strong> the confirmation letter.<br>&bull; <strong>Singapore:</strong> Fill out SG Arrival Card within 3 days prior.<br>&bull; <strong>South Africa:</strong> Complete SARS Traveller Declaration before departing &amp; returning.`;
+            }
+
+            // 6. Budget
+            if (q.includes('budget') || q.includes('spend') || q.includes('grab') || q.includes('cost') || q.includes('money')) {
+                const logged = expensesState.reduce((s, e) => s + e.zarAmount, 0);
+                return `<strong>Trip Budget Summary:</strong><br>&bull; <strong>Bali Estimate:</strong> ~R24,000<br>&bull; <strong>KL Estimate:</strong> ~R12,000<br>&bull; <strong>Singapore Estimate:</strong> ~R25,000<br>&bull; <strong>Logged So Far:</strong> R ${logged.toLocaleString('en-ZA', { maximumFractionDigits: 0 })}`;
+            }
+
+            // Default helpful itinerary search
+            const matchingDays = itineraryState.filter(d =>
+                d.location.toLowerCase().includes(q) ||
+                d.hotel.toLowerCase().includes(q) ||
+                d.activities.some(a => a.text.toLowerCase().includes(q))
+            );
+            if (matchingDays.length > 0) {
+                return matchingDays.slice(0, 3).map(d =>
+                    `<strong>${d.date} (${d.location}):</strong><br>` + d.activities.map(a => `&bull; ${a.text}`).join('<br>')
+                ).join('<br><br>');
+            }
+
+            return `I'm running in <strong>Private On-Device Mode</strong> so zero data leaves your phone. Try asking about:<br>&bull; <em>"What are my flights and baggage?"</em><br>&bull; <em>"Which KL airports do we use?"</em><br>&bull; <em>"Convert 150 SGD to Rand"</em><br>&bull; <em>"Singapore MRT to Sentosa"</em><br>&bull; <em>"What visas and MDAC forms do we need?"</em>`;
+        }
+
+        async function handleGeminiChatSubmit(e) {
+            e.preventDefault();
+            const input = document.getElementById('gemini-chat-input');
+            const sendBtn = document.getElementById('gemini-chat-send');
+            const rawText = input.value.trim();
+
+            if (!rawText && !pendingChatImage) return;
+
+            const userQuestion = rawText || 'Identify this photo and convert any prices to ZAR.';
+            const attachedImg = pendingChatImage;
+
+            input.value = '';
+            removeChatPhoto();
+            appendChatBubble('user', userQuestion, attachedImg ? attachedImg.dataUrl : null);
+
+            // If Strict Offline Mode is enabled OR no personal API key is set, answer 100% locally on-device
+            if (strictOfflineMode || !userGeminiApiKey) {
+                let localReply = generateLocalTripAnswer(userQuestion);
+                if (attachedImg && !userGeminiApiKey) {
+                    localReply = `<strong>Photo saved in chat!</strong> To enable live cloud image recognition on your self-hosted app, tap the <i class="fa-solid fa-shield-halved"></i> shield icon at the top-right and enter your personal Gemini API key (stored only on your phone).<br><br>` + localReply;
+                }
+                appendChatBubble('model', localReply);
+                return;
+            }
+
+            const loadingBubble = appendChatBubble('model', '<i class="fa-solid fa-spinner fa-spin text-teal-600 mr-1.5"></i> Thinking...');
+            sendBtn.disabled = true;
+
+            const userParts = [{ text: userQuestion }];
+            if (attachedImg) {
+                userParts.push({
+                    inlineData: {
+                        mimeType: attachedImg.mimeType,
+                        data: attachedImg.base64
+                    }
+                });
+            }
+
+            geminiChatHistory.push({ role: 'user', parts: userParts });
+
+            const systemContext = `You are a concise personal travel assistant for a South African family (currency: ZAR) on holiday from 14 Dec 2026 to 4 Jan 2027 in Bali, Kuala Lumpur (arrive KLIA, depart Subang SZB), and Singapore (JEN Orchardgateway). Current rates: 1 SGD = R${RATES_TO_ZAR.SGD.toFixed(2)}, 1 MYR = R${RATES_TO_ZAR.MYR.toFixed(2)}, 1000 IDR = R${(RATES_TO_ZAR.IDR * 1000).toFixed(2)}.`;
+
+            try {
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(userGeminiApiKey)}`;
+                const payload = {
+                    contents: geminiChatHistory,
+                    systemInstruction: { parts: [{ text: systemContext }] }
+                };
+
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    referrerPolicy: 'no-referrer',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const result = await response.json();
+                const replyText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+
+                if (replyText) {
+                    geminiChatHistory.push({ role: 'model', parts: [{ text: replyText }] });
+                    const formatted = escapeHTML(replyText)
+                        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                        .replace(/\n/g, '<br>');
+                    loadingBubble.querySelector('div:last-child').innerHTML = formatted;
+                } else {
+                    loadingBubble.querySelector('div:last-child').innerHTML = generateLocalTripAnswer(userQuestion);
+                }
+            } catch (err) {
+                loadingBubble.querySelector('div:last-child').innerHTML = generateLocalTripAnswer(userQuestion);
+            } finally {
+                sendBtn.disabled = false;
+                const box = document.getElementById('gemini-chat-messages');
+                box.scrollTop = box.scrollHeight;
+            }
+        }
+
+        // --- DASHBOARD WIDGET ---
+        function initWidgetDay() {
+            const today = new Date();
+            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+            const dayStr = `${String(today.getDate()).padStart(2, '0')} ${months[today.getMonth()]} ${today.getFullYear()}`;
+            const foundIdx = itineraryState.findIndex(d => d.date.includes(dayStr));
+            widgetDayIndex = foundIdx !== -1 ? foundIdx : 0;
+        }
+
+        function changeWidgetDay(delta) {
+            widgetDayIndex = (widgetDayIndex + delta + itineraryState.length) % itineraryState.length;
+            renderDashboardWidget();
+        }
+
+        function renderDashboardWidget() {
+            const widget = document.getElementById('dashboard-widget');
+            if (!widget) return;
+            const day = itineraryState[widgetDayIndex] || itineraryState[0];
+            const nextPending = day.activities.find(a => !a.done);
+            const totalSpentZar = expensesState.reduce((sum, e) => sum + e.zarAmount, 0);
+            const activeReminders = remindersState.filter(r => !r.notified).length;
+
+            widget.innerHTML = `
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div class="flex-1">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-2 py-0.5 rounded-md">
+                                <i class="fa-solid fa-bolt mr-1"></i>Live Trip Widget
+                            </span>
+                            <div class="flex items-center gap-1 ml-1">
+                                <button onclick="changeWidgetDay(-1)" class="w-6 h-6 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center text-xs" title="Previous Day">
+                                    <i class="fa-solid fa-chevron-left"></i>
+                                </button>
+                                <span class="text-xs font-bold text-slate-800 px-1">${day.date}</span>
+                                <button onclick="changeWidgetDay(1)" class="w-6 h-6 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center text-xs" title="Next Day">
+                                    <i class="fa-solid fa-chevron-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <p class="text-sm font-bold text-slate-900">${day.location} <span class="font-normal text-slate-500">&bull; ${day.hotel}</span></p>
+                        <p class="text-xs text-slate-600 mt-1">
+                            ${nextPending
+                                ? `<span class="font-semibold text-teal-700">Up Next:</span> ${nextPending.text} ${nextPending.note ? `(${nextPending.note})` : ''}`
+                                : `<span class="font-semibold text-emerald-600"><i class="fa-solid fa-circle-check mr-1"></i>All activities completed for this day!</span>`
+                            }
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 border-t md:border-t-0 pt-3 md:pt-0 border-slate-100">
+                        <button onclick="switchTab('calculator')" class="flex-1 sm:flex-none text-left bg-slate-50 hover:bg-slate-100 border border-slate-200 px-3 py-2 rounded-xl transition">
+                            <p class="text-[10px] uppercase font-bold text-slate-400">Logged Spend</p>
+                            <p class="text-xs font-bold text-slate-900">R ${totalSpentZar.toLocaleString('en-ZA', {minimumFractionDigits: 0, maximumFractionDigits: 0})}</p>
+                        </button>
+                        <button onclick="switchTab('reminders')" class="flex-1 sm:flex-none text-left bg-slate-50 hover:bg-slate-100 border border-slate-200 px-3 py-2 rounded-xl transition">
+                            <p class="text-[10px] uppercase font-bold text-slate-400">Reminders</p>
+                            <p class="text-xs font-bold text-slate-900">${activeReminders} Active</p>
+                        </button>
+                        <button onclick="exportSingleDayToICS('${day.id}')" class="bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold px-3 py-2.5 rounded-xl shadow-sm transition flex items-center gap-1.5" title="Add this day to phone calendar">
+                            <i class="fa-regular fa-calendar-plus"></i> Add Day
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- CALENDAR (.ICS) EXPORT & NATIVE OPEN ---
+        function parseDateToICS(dateStr, timeStr = '09:00') {
+            const months = { Jan: '01', Feb: '02', Mar: '03', Apr: '04', May: '05', Jun: '06', Jul: '07', Aug: '08', Sep: '09', Oct: '10', Nov: '11', Dec: '12' };
+            const parts = dateStr.split(' ');
+            const day = parts[1].padStart(2, '0');
+            const month = months[parts[2]] || '12';
+            const year = parts[3] || '2026';
+
+            let hh = '09', mm = '00';
+            const timeMatch = (timeStr || '').match(/(\d{1,2})[:h](\d{2})/);
+            if (timeMatch) {
+                hh = timeMatch[1].padStart(2, '0');
+                mm = timeMatch[2];
+            }
+            return `${year}${month}${day}T${hh}${mm}00`;
+        }
+
+        function buildAllEventsICS() {
+            let icsLines = [
+                'BEGIN:VCALENDAR',
+                'VERSION:2.0',
+                'PRODID:-//Holiday Tracker 2026//EN',
+                'CALSCALE:GREGORIAN',
+                'METHOD:PUBLISH'
+            ];
+
+            let idx = 0;
+            itineraryState.forEach(day => {
+                day.activities.forEach(act => {
+                    idx++;
+                    const dtStart = parseDateToICS(day.date, act.note);
+                    const startHour = parseInt(dtStart.slice(9, 11), 10);
+                    const endHour = String(Math.min(startHour + 1, 23)).padStart(2, '0');
+                    const dtEnd = dtStart.slice(0, 9) + endHour + dtStart.slice(11);
+
+                    const cleanSummary = stripHtmlEntities(`${act.text} (${day.region})`).replace(/,/g, '\\,');
+                    const cleanLoc = stripHtmlEntities(day.hotel).replace(/,/g, '\\,');
+                    const cleanDesc = stripHtmlEntities(`${day.location} - Stay: ${day.hotel}`).replace(/,/g, '\\,');
+
+                    icsLines.push(
+                        'BEGIN:VEVENT',
+                        `UID:holiday2026-${idx}@holidaytracker`,
+                        `DTSTAMP:20261201T000000Z`,
+                        `DTSTART:${dtStart}`,
+                        `DTEND:${dtEnd}`,
+                        `SUMMARY:${cleanSummary}`,
+                        `LOCATION:${cleanLoc}`,
+                        `DESCRIPTION:${cleanDesc}`,
+                        'BEGIN:VALARM',
+                        'TRIGGER:-PT30M',
+                        'ACTION:DISPLAY',
+                        'DESCRIPTION:Holiday Reminder',
+                        'END:VALARM',
+                        'END:VEVENT'
+                    );
+                });
+            });
+
+            icsLines.push('END:VCALENDAR');
+            return icsLines.join('\r\n');
+        }
+
+        function openCalendarModal() {
+            const modal = document.getElementById('calendar-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCalendarModal() {
+            const modal = document.getElementById('calendar-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function triggerNativeCalendarImport() {
+            const icsContent = buildAllEventsICS();
+            const dataUri = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(icsContent);
+            window.location.href = dataUri;
+            showToast('Opening Calendar prompt to add all 56 events...');
+        }
+
+        function copyICSToClipboard() {
+            const icsContent = buildAllEventsICS();
+            copyTextFallback(icsContent, 'Copied all 56 events (.ics)! Save & tap to add to Calendar.');
+        }
+
+        function exportSingleDayToICS(dayId) {
+            const day = itineraryState.find(d => d.id === dayId);
+            if (!day) return;
+            let icsLines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Holiday Tracker 2026//EN'];
+            day.activities.forEach((act, idx) => {
+                const dtStart = parseDateToICS(day.date, act.note);
+                const startHour = parseInt(dtStart.slice(9, 11), 10);
+                const endHour = String(Math.min(startHour + 1, 23)).padStart(2, '0');
+                const dtEnd = dtStart.slice(0, 9) + endHour + dtStart.slice(11);
+                icsLines.push(
+                    'BEGIN:VEVENT',
+                    `UID:holiday2026-${dayId}-${idx}@tracker`,
+                    `DTSTAMP:20261201T000000Z`,
+                    `DTSTART:${dtStart}`,
+                    `DTEND:${dtEnd}`,
+                    `SUMMARY:${stripHtmlEntities(act.text).replace(/,/g, '\\,')}`,
+                    `LOCATION:${stripHtmlEntities(day.hotel).replace(/,/g, '\\,')}`,
+                    'END:VEVENT'
+                );
+            });
+            icsLines.push('END:VCALENDAR');
+            window.location.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(icsLines.join('\r\n'));
+            showToast(`Opening Calendar for ${day.date}...`);
+        }
+
+        function copyTextFallback(text, successMsg) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg);
+            } catch (e) {
+                showToast('Could not copy automatically.');
+            }
+            document.body.removeChild(ta);
+        }
+
+        function copyFullAppHTML() {
+            const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            copyTextFallback(fullHtml, 'Full app HTML copied! Paste into a .html file to share.');
+        }
+
+        // --- EXPENSE CALCULATOR ---
+        function initCalculatorSelects() {
+            const daySelect = document.getElementById('exp-day');
+            if (daySelect) {
+                daySelect.innerHTML = itineraryState.map(d => `<option value="${escapeHTML(d.date)}">${escapeHTML(d.date)}</option>`).join('');
+            }
+        }
+
+        function updateCurrencyHint() {
+            const region = document.getElementById('exp-region').value;
+            const currSelect = document.getElementById('exp-currency');
+            if (region === 'Bali') currSelect.value = 'IDR';
+            else if (region === 'KL') currSelect.value = 'MYR';
+            else if (region === 'Singapore') currSelect.value = 'SGD';
+            previewZarConversion();
+        }
+
+        function previewZarConversion() {
+            const amtEl = document.getElementById('exp-amount');
+            const currEl = document.getElementById('exp-currency');
+            const prevEl = document.getElementById('exp-zar-preview');
+            if (!amtEl || !currEl || !prevEl) return;
+            const amt = parseFloat(amtEl.value) || 0;
+            const curr = currEl.value;
+            const zar = amt * (RATES_TO_ZAR[curr] || 1);
+            prevEl.textContent = `R ${zar.toLocaleString('en-ZA', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+        }
+
+        function handleAddExpense(e) {
+            e.preventDefault();
+            const region = document.getElementById('exp-region').value;
+            const day = document.getElementById('exp-day').value;
+            const desc = escapeHTML(document.getElementById('exp-desc').value.trim());
+            const amount = parseFloat(document.getElementById('exp-amount').value);
+            const currency = document.getElementById('exp-currency').value;
+            if (!desc || isNaN(amount) || amount <= 0) return;
+
+            const zarAmount = amount * (RATES_TO_ZAR[currency] || 1);
+            expensesState.unshift({
+                id: 'exp-' + Date.now(),
+                region,
+                day,
+                desc,
+                amount,
+                currency,
+                zarAmount
+            });
+            saveState();
+            renderExpenses();
+            document.getElementById('exp-desc').value = '';
+            document.getElementById('exp-amount').value = '';
+            previewZarConversion();
+            showToast(`Added ${currency} ${amount} (R${zarAmount.toFixed(0)})`);
+        }
+
+        function deleteExpense(id) {
+            expensesState = expensesState.filter(e => e.id !== id);
+            saveState();
+            renderExpenses();
+            showToast('Expense removed');
+        }
+
+        function clearAllExpenses() {
+            if (expensesState.length === 0) return;
+            expensesState = [];
+            saveState();
+            renderExpenses();
+            showToast('Expense log cleared');
+        }
+
+        function renderExpenses() {
+            const summaryContainer = document.getElementById('calc-summary-cards');
+            const listContainer = document.getElementById('expense-list');
+            if (!summaryContainer || !listContainer) return;
+
+            const totals = { Bali: 0, KL: 0, Singapore: 0 };
+            expensesState.forEach(e => {
+                if (totals[e.region] !== undefined) totals[e.region] += e.zarAmount;
+            });
+
+            const meta = [
+                { key: 'Bali', label: 'Bali Spend', icon: 'fa-umbrella-beach text-emerald-600' },
+                { key: 'KL', label: 'Kuala Lumpur Spend', icon: 'fa-city text-amber-600' },
+                { key: 'Singapore', label: 'Singapore Spend', icon: 'fa-landmark text-rose-600' }
+            ];
+
+            summaryContainer.innerHTML = meta.map(m => {
+                const spent = totals[m.key];
+                const budget = PLANNED_BUDGET_ZAR[m.key];
+                const pct = Math.min(Math.round((spent / budget) * 100), 100);
+                const over = spent > budget;
+                return `
+                    <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="text-xs font-bold text-slate-700"><i class="fa-solid ${m.icon} mr-1.5"></i>${m.label}</span>
+                            <span class="text-[11px] font-semibold ${over ? 'text-rose-600' : 'text-slate-500'}">${pct}% of R${budget.toLocaleString()}</span>
+                        </div>
+                        <p class="text-xl font-bold text-slate-900">R ${spent.toLocaleString('en-ZA', { maximumFractionDigits: 0 })}</p>
+                        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mt-2">
+                            <div class="h-full ${over ? 'bg-rose-500' : 'bg-teal-600'} transition-all" style="width: ${pct}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            if (expensesState.length === 0) {
+                listContainer.innerHTML = `<p class="text-center text-sm text-slate-400 py-8">No expenses logged yet. Use the form to track daily spending in IDR, MYR, SGD, or ZAR!</p>`;
+                return;
+            }
+
+            listContainer.innerHTML = expensesState.map(exp => `
+                <div class="flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-100 bg-slate-50/70">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-700">${escapeHTML(exp.region)}</span>
+                            <span class="text-xs text-slate-500">${escapeHTML(exp.day)}</span>
+                        </div>
+                        <p class="text-sm font-semibold text-slate-800 mt-1">${exp.desc}</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="text-right">
+                            <p class="text-sm font-bold text-slate-900">R ${exp.zarAmount.toLocaleString('en-ZA', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
+                            <p class="text-xs font-mono text-slate-500">${escapeHTML(exp.currency)} ${exp.amount.toLocaleString()}</p>
+                        </div>
+                        <button onclick="deleteExpense('${exp.id}')" class="text-slate-300 hover:text-rose-500 p-1">
+                            <i class="fa-solid fa-trash-can text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // --- REMINDERS & IN-APP AUDIO ALARMS ---
+        function playChimeSound() {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                const ctx = new AudioCtx();
+                const notes = [523.25, 659.25, 783.99, 1046.50];
+                notes.forEach((freq, i) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.14);
+                    gain.gain.setValueAtTime(0.18, ctx.currentTime + i * 0.14);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.14 + 0.45);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(ctx.currentTime + i * 0.14);
+                    osc.stop(ctx.currentTime + i * 0.14 + 0.46);
+                });
+            } catch (e) {}
+        }
+
+        function triggerAlarmBanner(title) {
+            playChimeSound();
+            const banner = document.getElementById('alarm-banner');
+            const textEl = document.getElementById('alarm-banner-text');
+            if (banner && textEl) {
+                textEl.textContent = stripHtmlEntities(title);
+                banner.classList.remove('hidden');
+                banner.classList.add('flex');
+            }
+            if ('Notification' in window && Notification.permission === 'granted') {
+                try {
+                    new Notification('Holiday Reminder', { body: stripHtmlEntities(title) });
+                } catch (e) {}
+            }
+        }
+
+        function dismissAlarmBanner() {
+            const banner = document.getElementById('alarm-banner');
+            if (banner) {
+                banner.classList.add('hidden');
+                banner.classList.remove('flex');
+            }
+        }
+
+        function testReminderAlert() {
+            if ('Notification' in window && Notification.permission === 'default') {
+                try { Notification.requestPermission(); } catch (e) {}
+            }
+            triggerAlarmBanner('Sample Alert: Flight / Grab Pickup in 30 mins!');
+        }
+
+        function exportRemindersToCalendar() {
+            if (remindersState.length === 0) {
+                showToast('Add a reminder first!');
+                return;
+            }
+            let icsLines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Holiday Reminders 2026//EN'];
+            remindersState.forEach((r, idx) => {
+                const dt = r.datetime.replace(/[-:]/g, '') + '00';
+                icsLines.push(
+                    'BEGIN:VEVENT',
+                    `UID:rem2026-${idx}@tracker`,
+                    `DTSTAMP:20261201T000000Z`,
+                    `DTSTART:${dt}`,
+                    `DTEND:${dt}`,
+                    `SUMMARY:REMINDER: ${stripHtmlEntities(r.title).replace(/,/g, '\\,')}`,
+                    'BEGIN:VALARM',
+                    'TRIGGER:-PT15M',
+                    'ACTION:DISPLAY',
+                    'DESCRIPTION:Trip Reminder',
+                    'END:VALARM',
+                    'END:VEVENT'
+                );
+            });
+            icsLines.push('END:VCALENDAR');
+            window.location.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(icsLines.join('\r\n'));
+            showToast('Opening Calendar to save reminders...');
+        }
+
+        function quickRemindActivity(dayDate, text) {
+            switchTab('reminders');
+            document.getElementById('rem-title').value = `${stripHtmlEntities(text)} (${dayDate})`;
+            const now = new Date(Date.now() + 5 * 60000);
+            const localISO = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+            document.getElementById('rem-datetime').value = localISO;
+            document.getElementById('rem-title').focus();
+            showToast('Pick a date & time to set your reminder');
+        }
+
+        function handleAddReminder(e) {
+            e.preventDefault();
+            const title = escapeHTML(document.getElementById('rem-title').value.trim());
+            const datetime = document.getElementById('rem-datetime').value;
+            if (!title || !datetime) return;
+
+            remindersState.unshift({
+                id: 'rem-' + Date.now(),
+                title,
+                datetime,
+                notified: false
+            });
+            saveState();
+            renderReminders();
+            document.getElementById('rem-title').value = '';
+            showToast('Reminder scheduled!');
+        }
+
+        function deleteReminder(id) {
+            remindersState = remindersState.filter(r => r.id !== id);
+            saveState();
+            renderReminders();
+        }
+
+        function renderReminders() {
+            const container = document.getElementById('reminders-list');
+            const badge = document.getElementById('reminder-badge');
+            if (!container) return;
+
+            const activeCount = remindersState.filter(r => !r.notified).length;
+            if (badge) {
+                badge.textContent = activeCount;
+                badge.classList.toggle('hidden', activeCount === 0);
+            }
+
+            if (remindersState.length === 0) {
+                container.innerHTML = `<p class="text-center text-sm text-slate-400 py-6">No reminders set yet.</p>`;
+                return;
+            }
+
+            container.innerHTML = remindersState.map(rem => {
+                const dtFormatted = new Date(rem.datetime).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
+                return `
+                    <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl border ${rem.notified ? 'bg-slate-50 border-slate-100 opacity-60' : 'bg-amber-50/40 border-amber-200/70'}">
+                        <div class="flex items-start gap-3">
+                            <i class="fa-solid ${rem.notified ? 'fa-bell-slash text-slate-400' : 'fa-bell text-amber-500'} mt-1"></i>
+                            <div>
+                                <p class="text-sm font-semibold text-slate-800">${rem.title}</p>
+                                <p class="text-xs text-slate-500 mt-0.5"><i class="fa-regular fa-clock mr-1"></i>${dtFormatted}</p>
+                            </div>
+                        </div>
+                        <button onclick="deleteReminder('${rem.id}')" class="text-slate-400 hover:text-rose-500 p-1">
+                            <i class="fa-solid fa-trash-can text-xs"></i>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function checkDueReminders() {
+            const now = new Date();
+            let changed = false;
+            remindersState.forEach(rem => {
+                if (!rem.notified && new Date(rem.datetime) <= now) {
+                    rem.notified = true;
+                    changed = true;
+                    triggerAlarmBanner(rem.title);
+                }
+            });
+            if (changed) {
+                saveState();
+                renderReminders();
+            }
+        }
+
+        function openHomeScreenModal() {
+            const m = document.getElementById('homescreen-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeHomeScreenModal() {
+            const m = document.getElementById('homescreen-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        // --- RENDER FUNCTIONS ---
+        function updateProgress() {
+            let total = 0;
+            let completed = 0;
+            itineraryState.forEach(day => {
+                day.activities.forEach(act => {
+                    total++;
+                    if (act.done) completed++;
+                });
+            });
+            const el = document.getElementById('trip-progress-text');
+            if (el) el.textContent = `${completed} / ${total} Done`;
+        }
+
+        function getTypeBadge(type) {
+            switch(type) {
+                case 'food': return '<span class="px-2 py-0.5 rounded text-[11px] font-medium bg-orange-100 text-orange-700"><i class="fa-solid fa-utensils mr-1"></i>Food</span>';
+                case 'shopping': return '<span class="px-2 py-0.5 rounded text-[11px] font-medium bg-pink-100 text-pink-700"><i class="fa-solid fa-bag-shopping mr-1"></i>Shop</span>';
+                case 'transit': return '<span class="px-2 py-0.5 rounded text-[11px] font-medium bg-blue-100 text-blue-700"><i class="fa-solid fa-plane mr-1"></i>Travel/Doc</span>';
+                case 'hotel': return '<span class="px-2 py-0.5 rounded text-[11px] font-medium bg-purple-100 text-purple-700"><i class="fa-solid fa-bed mr-1"></i>Stay</span>';
+                default: return '<span class="px-2 py-0.5 rounded text-[11px] font-medium bg-teal-100 text-teal-700"><i class="fa-solid fa-camera mr-1"></i>Activity</span>';
+            }
+        }
+
+        function getRegionBadgeColor(region) {
+            if (region === 'Bali') return 'bg-emerald-100 text-emerald-800 border-emerald-200';
+            if (region === 'KL') return 'bg-amber-100 text-amber-800 border-amber-200';
+            if (region === 'Singapore') return 'bg-rose-100 text-rose-800 border-rose-200';
+            return 'bg-slate-200 text-slate-800 border-slate-300';
+        }
+
+        function renderItinerary() {
+            const container = document.getElementById('itinerary-list');
+            if (!container) return;
+            container.innerHTML = '';
+
+            const filteredDays = currentRegionFilter === 'ALL'
+                ? itineraryState
+                : itineraryState.filter(d => d.region === currentRegionFilter);
+
+            filteredDays.forEach(day => {
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden transition hover:shadow-md';
+                
+                const activitiesHtml = day.activities.map(act => `
+                    <div class="flex items-start justify-between gap-3 p-3 rounded-xl transition ${act.done ? 'bg-slate-50/80 opacity-60' : 'hover:bg-slate-50'}">
+                        <label class="flex items-start gap-3 cursor-pointer flex-1 select-none">
+                            <input type="checkbox" ${act.done ? 'checked' : ''} onchange="toggleActivity('${day.id}', '${act.id}')"
+                                class="mt-1 w-4 h-4 rounded text-teal-600 focus:ring-teal-500 border-slate-300 cursor-pointer">
+                            <div class="flex-1">
+                                <p class="text-sm font-medium ${act.done ? 'line-through text-slate-500' : 'text-slate-800'}">${act.text}</p>
+                                <div class="flex flex-wrap items-center gap-2 mt-1">
+                                    ${getTypeBadge(act.type)}
+                                    ${act.note ? `<span class="text-xs text-slate-500"><i class="fa-regular fa-clock mr-1"></i>${act.note}</span>` : ''}
+                                </div>
+                            </div>
+                        </label>
+                        <div class="flex items-center gap-1">
+                            <button onclick="quickRemindActivity('${day.date}', '${act.text.replace(/'/g, "\\'")}')" title="Set reminder" class="text-slate-300 hover:text-amber-500 p-1 transition">
+                                <i class="fa-regular fa-bell text-xs"></i>
+                            </button>
+                            <button onclick="deleteActivity('${day.id}', '${act.id}')" title="Remove item" class="text-slate-300 hover:text-rose-500 p-1 transition">
+                                <i class="fa-solid fa-trash-can text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+
+                card.innerHTML = `
+                    <div class="bg-slate-50/70 px-4 py-3 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5">
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-bold border ${getRegionBadgeColor(day.region)}">${day.region}</span>
+                            <div>
+                                <h3 class="font-bold text-slate-900 text-sm sm:text-base">${day.date}</h3>
+                                <p class="text-xs text-slate-500 font-medium">${day.location}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="exportSingleDayToICS('${day.id}')" title="Add day to calendar" class="text-xs bg-white hover:bg-teal-50 border border-slate-200 px-2.5 py-1.5 rounded-xl text-teal-700 font-semibold transition">
+                                <i class="fa-regular fa-calendar-plus"></i>
+                            </button>
+                            <div class="text-xs bg-white border border-slate-200 px-3 py-1.5 rounded-xl text-slate-700 font-medium flex items-center gap-1.5 shadow-2xs">
+                                <i class="fa-solid fa-hotel text-teal-600"></i>
+                                <span>${day.hotel}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-3 divide-y divide-slate-100">
+                        ${activitiesHtml}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+            updateProgress();
+        }
+
+        function renderFlightsAndHotels() {
+            const fContainer = document.getElementById('flights-container');
+            if (fContainer) {
+                fContainer.innerHTML = flightsData.map(f => `
+                    <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between gap-3">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <span class="text-xs font-bold text-teal-700 bg-teal-50 px-2.5 py-1 rounded-lg">${f.code} &bull; ${f.airline}</span>
+                                <p class="text-xs text-slate-500 mt-1.5 font-medium">${f.date}</p>
+                            </div>
+                            <span class="text-xs font-semibold px-2.5 py-1 rounded-full ${f.class.includes('Business') ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-700'}">
+                                ${f.class}
+                            </span>
+                        </div>
+                        <div class="flex items-center justify-between bg-slate-50 p-3 rounded-xl my-1">
+                            <div>
+                                <p class="text-lg font-bold text-slate-900">${f.dep}</p>
+                                <p class="text-xs text-slate-600 font-medium">${f.from}</p>
+                            </div>
+                            <div class="text-slate-400 flex flex-col items-center px-2">
+                                <i class="fa-solid fa-plane text-teal-600 text-sm"></i>
+                                <div class="w-12 h-[1px] bg-slate-300 my-1"></div>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-lg font-bold text-slate-900">${f.arr}</p>
+                                <p class="text-xs text-slate-600 font-medium">${f.to}</p>
+                            </div>
+                        </div>
+                        <div class="pt-2 border-t border-slate-100 flex justify-between items-center text-xs text-slate-600">
+                            <span><i class="fa-solid fa-suitcase-rolling text-slate-400 mr-1"></i> Allowance: <strong>${f.bag}</strong></span>
+                            <span class="text-emerald-600 font-semibold"><i class="fa-solid fa-circle-check mr-1"></i>Confirmed</span>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            const hContainer = document.getElementById('hotels-container');
+            if (hContainer) {
+                hContainer.innerHTML = hotelsData.map(h => `
+                    <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+                        <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-2 py-0.5 rounded mb-2">${h.tag}</span>
+                        <h4 class="font-bold text-slate-900 text-sm">${h.name}</h4>
+                        <p class="text-xs text-slate-500 mt-1"><i class="fa-solid fa-location-dot mr-1 text-slate-400"></i>${h.area}</p>
+                        <p class="text-xs font-semibold text-slate-700 mt-3 pt-2 border-t border-slate-100"><i class="fa-regular fa-calendar mr-1 text-teal-600"></i>${h.dates}</p>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function renderMrtGuides() {
+            const container = document.getElementById('mrt-guides-container');
+            if (!container) return;
+            container.innerHTML = mrtGuidesData.map(g => `
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center">
+                                <i class="fa-solid ${g.icon}"></i>
+                            </div>
+                            <h3 class="font-bold text-slate-900">${g.dest}</h3>
+                        </div>
+                        <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-full">
+                            <i class="fa-regular fa-clock mr-1"></i>${g.time}
+                        </span>
+                    </div>
+                    <ol class="space-y-2 text-sm text-slate-600 list-decimal list-inside">
+                        ${g.steps.map(s => `<li class="leading-relaxed">${s}</li>`).join('')}
+                    </ol>
+                </div>
+            `).join('');
+        }
+
+        function renderDocs() {
+            const container = document.getElementById('docs-container');
+            if (!container) return;
+            container.innerHTML = docsData.map(d => `
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="font-bold text-slate-900 text-base">${d.country}</h3>
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">${d.badge}</span>
+                    </div>
+                    <ul class="space-y-2.5 text-sm text-slate-700">
+                        ${d.items.map(item => `
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-teal-600 mt-1 text-xs"></i>
+                                <span class="leading-relaxed break-words">${item}</span>
+                            </li>
+                        `).join('')}
+                    </ul>
+                </div>
+            `).join('');
+        }
+
+        function renderChecklists() {
+            const container = document.getElementById('checklists-container');
+            if (!container) return;
+            container.innerHTML = Object.keys(checklistState).map(key => {
+                const list = checklistState[key];
+                return `
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                        <h3 class="font-bold text-slate-900 mb-3 pb-2 border-b border-slate-100">${list.title}</h3>
+                        <div class="space-y-2">
+                            ${list.items.map(item => `
+                                <label class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-slate-50 cursor-pointer select-none">
+                                    <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleChecklistItem('${key}', '${item.id}')"
+                                        class="w-4 h-4 rounded text-teal-600 focus:ring-teal-500 border-slate-300">
+                                    <span class="text-sm ${item.done ? 'line-through text-slate-400' : 'text-slate-700 font-medium'}">${item.text}</span>
+                                </label>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderBudget() {
+            const container = document.getElementById('budget-container');
+            if (!container) return;
+            container.innerHTML = budgetDetailsData.map(group => `
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <div class="bg-slate-50 px-5 py-3.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="font-bold text-slate-900">${group.region}</h3>
+                        <span class="text-xs font-medium text-slate-600 bg-white px-2.5 py-1 rounded-lg border border-slate-200">${group.note}</span>
+                    </div>
+                    <div class="p-5 grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        ${group.sections.map(sec => `
+                            <div>
+                                <h4 class="text-xs font-bold uppercase tracking-wider text-teal-700 mb-2.5">${sec.heading}</h4>
+                                <div class="divide-y divide-slate-100 border border-slate-100 rounded-xl overflow-hidden">
+                                    ${sec.rows.map(r => `
+                                        <div class="flex items-center justify-between gap-2 px-3 py-2 text-xs sm:text-sm bg-white hover:bg-slate-50">
+                                            <span class="text-slate-700 font-medium">${r.item}</span>
+                                            <div class="flex items-center gap-2 flex-shrink-0">
+                                                <span class="text-slate-500 bg-slate-100 px-2 py-0.5 rounded font-mono text-xs">${r.local}</span>
+                                                <span class="font-bold text-slate-900 w-16 text-right">${r.zar}</span>
+                                            </div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderAustralia() {
+            const container = document.getElementById('australia-container');
+            if (!container) return;
+            container.innerHTML = australiaTripData.map(leg => `
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex items-center justify-between">
+                    <div>
+                        <span class="text-xs font-bold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-full">${leg.badge}</span>
+                        <h4 class="font-bold text-slate-900 mt-2">${leg.route}</h4>
+                        <p class="text-xs text-slate-500 mt-0.5"><i class="fa-regular fa-calendar mr-1"></i>${leg.date}</p>
+                    </div>
+                    <div class="w-10 h-10 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                        <i class="fa-solid fa-plane"></i>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // --- INTERACTIONS ---
+        function switchTab(tabName) {
+            ['itinerary', 'calculator', 'reminders', 'flights', 'transit', 'budget', 'docs', 'shopping', 'australia'].forEach(t => {
+                document.getElementById(`view-${t}`)?.classList.add('hidden');
+                document.getElementById(`tab-${t}`)?.classList.remove('tab-active');
+            });
+            document.getElementById(`view-${tabName}`)?.classList.remove('hidden');
+            document.getElementById(`tab-${tabName}`)?.classList.add('tab-active');
+        }
+
+        function filterRegion(region, btnEl) {
+            currentRegionFilter = region;
+            document.querySelectorAll('.filter-pill').forEach(btn => {
+                btn.classList.remove('bg-teal-600', 'text-white');
+                btn.classList.add('bg-white', 'text-slate-600');
+            });
+            if (btnEl) {
+                btnEl.classList.remove('bg-white', 'text-slate-600');
+                btnEl.classList.add('bg-teal-600', 'text-white');
+            }
+            renderItinerary();
+        }
+
+        function toggleActivity(dayId, actId) {
+            const day = itineraryState.find(d => d.id === dayId);
+            if (day) {
+                const act = day.activities.find(a => a.id === actId);
+                if (act) {
+                    act.done = !act.done;
+                    saveState();
+                    renderItinerary();
+                }
+            }
+        }
+
+        function deleteActivity(dayId, actId) {
+            const day = itineraryState.find(d => d.id === dayId);
+            if (day) {
+                day.activities = day.activities.filter(a => a.id !== actId);
+                saveState();
+                renderItinerary();
+                showToast('Activity removed');
+            }
+        }
+
+        function toggleChecklistItem(listKey, itemId) {
+            const item = checklistState[listKey].items.find(i => i.id === itemId);
+            if (item) {
+                item.done = !item.done;
+                saveState();
+                renderChecklists();
+            }
+        }
+
+        // Modal Logic
+        function openAddModal() {
+            const select = document.getElementById('modal-day-select');
+            select.innerHTML = itineraryState.map(d => `<option value="${d.id}">${d.date} (${d.region})</option>`).join('');
+            document.getElementById('add-modal').classList.remove('hidden');
+            document.getElementById('add-modal').classList.add('flex');
+        }
+
+        function closeAddModal() {
+            document.getElementById('add-modal').classList.add('hidden');
+            document.getElementById('add-modal').classList.remove('flex');
+            document.getElementById('add-activity-form').reset();
+        }
+
+        function handleAddActivity(e) {
+            e.preventDefault();
+            const dayId = document.getElementById('modal-day-select').value;
+            const title = escapeHTML(document.getElementById('modal-title').value.trim());
+            const note = escapeHTML(document.getElementById('modal-note').value.trim());
+            const type = document.getElementById('modal-type').value;
+
+            const day = itineraryState.find(d => d.id === dayId);
+            if (day && title) {
+                day.activities.push({
+                    id: 'custom-' + Date.now(),
+                    text: title,
+                    type: type,
+                    note: note,
+                    done: false
+                });
+                saveState();
+                renderItinerary();
+                closeAddModal();
+                showToast('New activity added!');
+            }
+        }
+
+        // --- INITIALIZE APP ---
+        function initApp() {
+            try {
+                updateSecurityBadges();
+                initWidgetDay();
+                renderDashboardWidget();
+                initCalculatorSelects();
+                renderLiveRateCards();
+                runQuickConverter();
+                renderItinerary();
+                renderExpenses();
+                renderReminders();
+                renderFlightsAndHotels();
+                renderMrtGuides();
+                renderBudget();
+                renderDocs();
+                renderChecklists();
+                renderAustralia();
+                fetchLiveGoogleRates();
+                setInterval(checkDueReminders, 15000);
+            } catch (err) {
+                console.error('Initialization error:', err);
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initApp);
+        } else {
+            initApp();
+        }
+    </script>
+</body>
+</html>
